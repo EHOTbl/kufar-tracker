@@ -98,6 +98,17 @@ const dirOf = (oldV, newV) => {
   return newV > oldV ? 'price_up' : 'price_down';
 };
 
+function isMeaningfulPriceChange(unit, oldV, newV) {
+  if (oldV == null || newV == null) return false;
+  const delta = Math.abs(Number(newV) - Number(oldV));
+  if (!Number.isFinite(delta) || delta <= 0) return false;
+  const u = String(unit || '').toUpperCase();
+  if (u === 'USD') return delta >= 100;
+  if (u === 'BYN' || u === 'BYR') return delta >= 300;
+  if (u === 'EUR') return delta >= 100;
+  return delta >= 100;
+}
+
 /**
  * Валюта, в которой продавец указал цену: Kufar отдаёт и «родную» цену, и пересчёт в другую валюту
  * по курсу на момент запроса. У USD-объявлений от курса меняется price_byn, у BYR-объявлений — price_usd,
@@ -144,6 +155,7 @@ export function detectRealtPriceChange(ex, n) {
   const newNative = n.price_native != null ? Number(n.price_native) : null;
   if (oldCur && oldCur === newCur && oldNative > 0 && newNative > 0) {
     if (oldNative === newNative) return null;
+    if (!isMeaningfulPriceChange(newCur, oldNative, newNative)) return null;
     return {
       dir: newNative > oldNative ? 'price_up' : 'price_down',
       currency: newCur,
@@ -159,7 +171,7 @@ export function detectRealtPriceChange(ex, n) {
   // только если пересчёты в USD и BYN изменились в одну сторону. Показываем сумму в долларах.
   const usd = dirOf(ex.price_usd, n.price_usd);
   const byn = dirOf(ex.price_byn, n.price_byn);
-  if (usd && usd === byn) {
+  if (usd && usd === byn && isMeaningfulPriceChange('USD', ex.price_usd, n.price_usd)) {
     return {
       dir: usd,
       currency: 'USD',
