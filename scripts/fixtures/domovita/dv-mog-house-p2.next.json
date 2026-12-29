@@ -1,0 +1,1599 @@
+{
+ "props": {
+  "pageProps": {
+   "realEstateType": "houses",
+   "operationType": "sale",
+   "menuData": [
+    {
+     "title": "Продажа",
+     "type": "column",
+     "url": null,
+     "is_new": false,
+     "children": [
+      {
+       "title": "Квартиры",
+       "url": "https://domovita.by/mogilev/flats/sale",
+       "count": 77,
+       "icon": "flat",
+       "image": null,
+       "children": [
+        {
+         "title": "1-комнатные",
+         "url": "https://domovita.by/mogilev/1-room-flats/sale",
+         "count": 11
+        },
+        {
+         "title": "2-комнатные",
+         "url": "https://domovita.by/mogilev/2-room-flats/sale",
+         "count": 30
+        },
+        {
+         "title": "3-комнатные",
+         "url": "https://domovita.by/mogilev/3-room-flats/sale",
+         "count": 32
+        },
+        {
+         "title": "Комнаты в квартире",
+         "url": "https://domovita.by/mogilev/room/sale",
+         "count": 1
+        },
+        {
+         "title": "Новостройки",
+         "url": "https://domovita.by/mogilev/newbuildings",
+         "count": 3
+        },
+        {
+         "title": "Агентства недвижимости",
+         "url": "https://domovita.by/mogilev/agencies",
+         "count": 7
+        },
+        {
+         "title": "Купить квартиру в Минске",
+         "url": "https://domovita.by/minsk/flats/sale",
+         "count": 3016
+        },
+        {
+         "title": "Кредиты на недвижимость",
+         "url": "https://domovita.by/mogilev/kredity-na-zhile",
+         "count": null
+        }
+       ]
+      },
+      {
+       "title": "Дома",
+       "url": "https://domovita.by/mogilev/houses/sale",
+       "count": 22,
+       "icon": "home",
+       "image": null,
+       "children": [
+        {
+         "title": "Участки",
+         "url": "https://domovita.by/mogilev/area/sale",
+         "count": null
+        },
+        {
+         "title": "Дачи",
+         "url": "https://domovita.by/mogilev/dacha/sale",
+         "count": 1
+        },
+        {
+         "title": "Коттеджи",
+         "url": "https://domovita.by/mogilev/cottages/sale",
+         "count": 22
+        },
+        {
+         "title": "Купить дом в Минске",
+         "url": "https://domovita.by/minsk/houses/sale",
+         "count": 147
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Аренда",
+     "type": "column",
+     "url": null,
+     "is_new": false,
+     "children": [
+      {
+       "title": "На длительный срок",
+       "url": "https://domovita.by/mogilev/flats/rent",
+       "count": 7,
+       "icon": "flat",
+       "image": null,
+       "children": [
+        {
+         "title": "Комнаты",
+         "url": "https://domovita.by/mogilev/room/rent",
+         "count": null
+        },
+        {
+         "title": "Снять квартиру в Минске",
+         "url": "https://domovita.by/minsk/flats/rent",
+         "count": 280
+        },
+        {
+         "title": "Коттеджи и дома",
+         "url": "https://domovita.by/mogilev/houses/rent",
+         "count": null
+        }
+       ]
+      },
+      {
+       "title": "Гаражи",
+       "url": "https://domovita.by/mogilev/garage/rent",
+       "count": null,
+       "icon": "auto",
+       "image": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "title": "Посуточно",
+     "type": "column",
+     "url": null,
+     "is_new": true,
+     "children": [
+      {
+       "title": "Квартиры на сутки",
+       "url": "https://domovita.by/travel/mogilev/flats",
+       "count": 40,
+       "icon": "calendar",
+       "image": null,
+       "children": [
+        {
+         "title": "Аренда квартир на сутки",
+         "url": "https://domovita.by/travel/mogilev/flats",
+         "count": 40
+        },
+        {
+         "title": "Снять квартиру на сутки в Минске",
+         "url": "https://domovita.by/travel/minsk/flats",
+         "count": 194
+        }
+       ]
+      },
+      {
+       "title": "Коттеджи на сутки",
+       "url": "https://domovita.by/travel/mogilev/cottages",
+       "count": 3,
+       "icon": null,
+       "image": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "title": "Новостройки",
+     "type": "column",
+     "url": null,
+     "is_new": false,
+     "children": [
+      {
+       "title": "Новостройки",
+       "url": "https://domovita.by/mogilev/newbuildings",
+       "count": 3,
+       "icon": "newbuilding",
+       "image": null,
+       "children": [
+        {
+         "title": "Продажи от застройщика",
+         "url": "https://domovita.by/mogilev/novostroyki-ot-zastrojschikov",
+         "count": 3
+        },
+        {
+         "title": "Каталог застройщиков",
+         "url": "https://domovita.by/mogilev/developers",
+         "count": 8
+        },
+        {
+         "title": "Новостройки  Минска",
+         "url": "https://domovita.by/newbuildings",
+         "count": 20
+        }
+       ]
+      },
+      {
+       "title": "Жилые комплексы",
+       "url": "https://domovita.by/mogilev/novostroyki-ot-zastrojschikov",
+       "count": 3,
+       "icon": "newbuilding",
+       "image": null,
+       "children": [
+        {
+         "title": "Многоквартирный жилой дом переулка Тагильского №2",
+         "url": "https://domovita.by/zk-zkmogilevtagil2",
+         "count": null
+        },
+        {
+         "title": "Многоквартирный жилой дом №12 в микрорайоне «Спутник-2»",
+         "url": "https://domovita.by/zk-zkmogilevsputnik12",
+         "count": null
+        },
+        {
+         "title": "Многоквартирный жилой дом №6 по улице Строителей",
+         "url": "https://domovita.by/zk-zkmogilevstroiteley6",
+         "count": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Коммерческая",
+     "type": "column",
+     "url": null,
+     "is_new": false,
+     "children": [
+      {
+       "title": "Аренда",
+       "url": "https://domovita.by/mogilev/office/rent",
+       "count": null,
+       "icon": null,
+       "image": null,
+       "children": [
+        {
+         "title": "Офис в Могилеве",
+         "url": "https://domovita.by/mogilev/office/rent",
+         "count": null
+        },
+        {
+         "title": "Склад в Могилеве",
+         "url": "https://domovita.by/mogilev/warehouses/rent",
+         "count": 1
+        },
+        {
+         "title": "Торговое помещение в Могилеве",
+         "url": "https://domovita.by/mogilev/shopping/rent",
+         "count": 1
+        },
+        {
+         "title": "Помещение под сферу услуг в Могилеве",
+         "url": "https://domovita.by/mogilev/service/rent",
+         "count": null
+        },
+        {
+         "title": "Офис в Минске",
+         "url": "https://domovita.by/minsk/office/rent",
+         "count": 322
+        },
+        {
+         "title": "Склад в Минске",
+         "url": "https://domovita.by/minsk/warehouses/rent",
+         "count": 42
+        },
+        {
+         "title": "Торговые площади в Минске ",
+         "url": "https://domovita.by/minsk/shopping/rent",
+         "count": 143
+        },
+        {
+         "title": "Помещение под сферу услуг в Минске",
+         "url": "https://domovita.by/minsk/service/rent",
+         "count": 65
+        }
+       ]
+      },
+      {
+       "title": "Продажа",
+       "url": "https://domovita.by/mogilev/office/sale",
+       "count": 6,
+       "icon": null,
+       "image": null,
+       "children": [
+        {
+         "title": "Офис в Могилеве",
+         "url": "https://domovita.by/mogilev/office/sale",
+         "count": 6
+        },
+        {
+         "title": "Склад в Могилеве",
+         "url": "https://domovita.by/mogilev/warehouses/sale",
+         "count": 5
+        },
+        {
+         "title": "Торговое помещение в Могилеве",
+         "url": "https://domovita.by/mogilev/shopping/sale",
+         "count": 5
+        },
+        {
+         "title": "Помещение под сферу услуг в Могилеве",
+         "url": "https://domovita.by/mogilev/service/sale",
+         "count": 2
+        },
+        {
+         "title": "Бизнес-центры в Могилеве",
+         "url": "https://domovita.by/mogilev/biznes-centry",
+         "count": 3
+        },
+        {
+         "title": "Торговые центры в Могилеве",
+         "url": "https://domovita.by/mogilev/torgovye-centry",
+         "count": 7
+        },
+        {
+         "title": "Офис в Минске",
+         "url": "https://domovita.by/minsk/office/sale",
+         "count": 214
+        },
+        {
+         "title": "Склад в Минске",
+         "url": "https://domovita.by/minsk/warehouses/sale",
+         "count": 37
+        },
+        {
+         "title": "Торговые площади в Минске",
+         "url": "https://domovita.by/minsk/shopping/sale",
+         "count": 153
+        },
+        {
+         "title": "Помещение под сферу услуг в Минске",
+         "url": "https://domovita.by/minsk/service/sale",
+         "count": 76
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Собственникам",
+     "type": "column",
+     "url": null,
+     "is_new": false,
+     "children": [
+      {
+       "title": "Журнал",
+       "url": "https://domovita.by/news",
+       "count": null,
+       "icon": null,
+       "image": null,
+       "children": [
+        {
+         "title": "Квартиры",
+         "url": "https://domovita.by/news/category/flats",
+         "count": null
+        },
+        {
+         "title": "Новостройки",
+         "url": "https://domovita.by/news/category/news-newbuildings",
+         "count": null
+        },
+        {
+         "title": "Гайды",
+         "url": "https://domovita.by/news/category/guide",
+         "count": null
+        },
+        {
+         "title": "Новости партнеров",
+         "url": "https://domovita.by/news/category/partners",
+         "count": null
+        },
+        {
+         "title": "События",
+         "url": "https://domovita.by/news/category/events",
+         "count": null
+        },
+        {
+         "title": "Суточная аренда",
+         "url": "https://domovita.by/news/category/for-day-news",
+         "count": null
+        },
+        {
+         "title": "Дома",
+         "url": "https://domovita.by/news/category/houses",
+         "count": null
+        }
+       ]
+      },
+      {
+       "title": "Конвертер валют",
+       "url": "https://domovita.by/converter",
+       "count": null,
+       "icon": null,
+       "image": null,
+       "children": [
+        {
+         "title": "USD/BYN",
+         "url": "https://domovita.by/converter/usd-byn",
+         "count": null
+        },
+        {
+         "title": "EUR/BYN",
+         "url": "https://domovita.by/converter/eur-byn",
+         "count": null
+        },
+        {
+         "title": "USD/RUB",
+         "url": "https://domovita.by/converter/usd-rub",
+         "count": null
+        }
+       ]
+      },
+      {
+       "title": "Собственникам",
+       "url": "https://domovita.by/forowners/tariff",
+       "count": null,
+       "icon": null,
+       "image": null,
+       "children": [
+        {
+         "title": "Добавить объявление",
+         "url": "https://domovita.by/new/add/rent",
+         "count": null
+        },
+        {
+         "title": "Оценить квартиру online",
+         "url": "https://domovita.by/assessment-flats",
+         "count": null
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "seoByPath": {
+    "breadcrumbs": {
+     "data": [
+      {
+       "label": "Недвижимость Могилева",
+       "url": "https://domovita.by/mogilev"
+      },
+      {
+       "label": "Купить дом в Могилеве",
+       "url": "https://domovita.by/mogilev/houses/sale"
+      }
+     ],
+     "scheme": {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Недвижимость Могилева",
+        "item": "https://domovita.by/mogilev"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Купить дом в Могилеве",
+        "item": "https://domovita.by/mogilev/houses/sale"
+       }
+      ]
+     }
+    },
+    "meta": {
+     "title": "Купить дом в Могилеве недорого | Продажа домов в Могилеве без посредников, свежие объявления, цены",
+     "h1": "Продажа домов в Могилеве",
+     "locationRp": "Могилеве",
+     "description": "С Domovita.by выбрать и купить дом в Могилеве просто! ➤ Большая база новых предложений о продаже частных домов с ценами, фото объектов на нашем сайте, карта.",
+     "keywords": "купить дом, г. Могилев, дом, без посредников, недорого, стоимость, цена, продажа",
+     "h2": "",
+     "seo_text": "<p>Тому, кто задумался о покупке недвижимости в Могилеве, интересно будет рассмотреть альтернативу тесной квартире — просторный участок с дачей или коттеджем.\r\n</p><h3>Как подойти к выбору\r\n</h3><p>Купить дом в Могилеве или области, не выйти за рамки бюджета и остаться довольным по итогу сделки — задача не из легких. Трудности начинаются уже на этапе подбора жилья, и вот что стоит учесть:\r\n</p><ul>\r\n\t<li>Материал. На рынке предлагают частные дома из долговечных железобетона и кирпича, недорогого газобетона или «дышащих» бревна и доски — везде свои преимущества;\r\n\t</li>\r\n\t<li>Размер и этажность. Не спешите выбирать большие дома — у них есть свои издержки в виде высокой платы за отопление и электричество, дорогого проведения канализации и хлопотного ухода за участком;\r\n\t</li>\r\n\t<li>Обустройство. Плюсом будет наличие гаража, беседки, сауны или бассейна — для лучшей организации досуга и быта;\r\n\t</li>\r\n\t<li>Хорошее место. Важна близость к природе — реке, озеру или лесопарковой зоне, а также хорошее транспортное сообщение: покупатель ценит, если инфраструктура расположена в пределах пары км от дома.\r\n\t</li>\r\n</ul><h3>Где искать жилье\r\n</h3><p>Не растеряться и быстро купить дом без посредников поможет Domovita.by — портал о недвижимости от А до Я. Своему пользователю он предлагает массу бесплатных функций:\r\n</p><ul>\r\n\t<li>Свежие объявления о продаже дома в Могилеве с регулярным обновлением базы;\r\n\t</li>\r\n\t<li>Удобный фильтр для поиска, который учитывает город и район, год постройки, этажность, площадь дома и, конечно, стоимость;\r\n\t</li>\r\n\t<li>Информативные объявления с детальным описанием, фотографиями и контактным телефоном собственника;\r\n\t</li>\r\n\t<li>Новости и аналитика с могилевского рынка недвижимости, обзор тенденций и динамики цен.\r\n\t</li>\r\n</ul><p>С Domovita.by продавать и приобретать жилье в Могилеве можно на новом уровне — достаточно зайти на сайт и воспользоваться его функционалом.\r\n</p>",
+     "og": {
+      "og:image": "https://domovita.by/images/og_images/kottege_og_2.jpg",
+      "og:title": "Купить дом в Могилеве недорого | Продажа домов в Могилеве без посредников, свежие объявления, цены",
+      "og:description": "С Domovita.by выбрать и купить дом в Могилеве просто! ➤ Большая база новых предложений о продаже частных домов с ценами, фото объектов на нашем сайте, карта.",
+      "og:url": "https://domovita.by/mogilev/houses/sale",
+      "og:type": "website"
+     }
+    },
+    "canonical": "https://domovita.by/mogilev/houses/sale",
+    "scheme": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      "aggregateRating": {
+       "@type": "AggregateRating",
+       "ratingCount": 1045,
+       "ratingValue": 5,
+       "bestRating": 5,
+       "worstRating": 1
+      },
+      "name": "Продажа домов в Могилеве",
+      "description": "",
+      "image": "https://domovita.by/images/og_images/kottege_og_2.jpg",
+      "offers": {
+       "@type": "AggregateOffer",
+       "lowPrice": 36186,
+       "priceCurrency": "BYN",
+       "highPrice": 768952,
+       "offerCount": 22
+      }
+     },
+     [
+      {
+       "@context": "https://schema.org/",
+       "@type": "SingleFamilyResidence",
+       "@id": "https://domovita.by/mogilev/cottages/sale/ul-zarecnaa-40",
+       "additionalType": "https://www.productontology.org/id/Real_estate",
+       "name": "-этажный дом, г. Могилев, Могилевский р-н, ул. Заречная",
+       "url": "https://domovita.by/mogilev/cottages/sale/ul-zarecnaa-40",
+       "logo": {
+        "@type": "ImageObject",
+        "image": "https://domovita.by/images/logo.svg"
+       },
+       "numberOfRooms": "3",
+       "floorSize": "60",
+       "branchCode": "649575",
+       "telephone": "+375 (29) 310-59-39",
+       "description": "Продается дом с баней и гаражом возле озера Броды (ул.Заречная). Все окна ПВХ, 3 жилые комнаты, имеется пристройка, входная металлическая дверь, сигнализация, имеется колонка сразу за калиткой, газ подведен к дому, все коммуникации за калиткой.На участке баня (сруб) с новым котлом, гараж, в доме большой подвал, сарай, имеются некоторые посаждения. Прекрасное расположение дома: рядом озеро, пляж с лежаками, местечко для ловли рыбы, рядом остановка, недалеко школа, детский сад, различные магазины. Покажем в удобное для Вас время. Торг потенциальному покупателю. ООО «Золотой актив»УНП 790812637Договор на оказание риэлтерсктих услуг N 221/2 от 20.11.2024г.Лицензия Министерства юстиции РБ N 02240/247 от 22.02.2013г",
+       "image": {
+        "@type": "ImageObject",
+        "thumbnail": "https://store.domovita.by/images/noimage.jpg",
+        "url": "https://store.domovita.by/images/noimage.jpg"
+       },
+       "geo": {
+        "@type": "GeoCoordinates",
+        "addressCountry": "Belarus",
+        "latitude": "53.8492",
+        "longitude": "30.2914"
+       },
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Могилев",
+        "addressRegion": "МОГИЛЕВСКАЯ ОБЛАСТЬ",
+        "streetAddress": "ул. Заречная 81"
+       }
+      },
+      {
+       "@context": "https://schema.org/",
+       "@type": "SingleFamilyResidence",
+       "@id": "https://domovita.by/mogilev/cottages/sale/ul-ponomarenko-1-3",
+       "additionalType": "https://www.productontology.org/id/Real_estate",
+       "name": "1-этажный дом, г. Могилев, Могилевский р-н, ул. Пономаренко",
+       "url": "https://domovita.by/mogilev/cottages/sale/ul-ponomarenko-1-3",
+       "logo": {
+        "@type": "ImageObject",
+        "image": "https://domovita.by/images/logo.svg"
+       },
+       "numberOfRooms": "3",
+       "floorSize": "62.9",
+       "branchCode": "641184",
+       "telephone": "+375 (29) 611-33-27",
+       "description": "Продается дом по ул. Пономаренко( р- н ж/ д вокзала). Дом бревенчатый., крыша шиферная. Площадь дома 62,9 кв. м., площадь участка 0 ,0401 га Дом частично нуждается в реконструкции Отличное место для постоянного проживания Рядом школа , детсад и остановка общественного транспорта. Договор на оказание риелторских услуг 184/2 от 20.09.2024 Лицензия Министерства юстиции Республики Беларусь 02240/247 от 22.02.2013.",
+       "image": {
+        "@type": "ImageObject",
+        "thumbnail": "https://store.domovita.by/images/noimage.jpg",
+        "url": "https://store.domovita.by/images/noimage.jpg"
+       },
+       "geo": {
+        "@type": "GeoCoordinates",
+        "addressCountry": "Belarus",
+        "latitude": "53.936",
+        "longitude": "30.3407"
+       },
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Могилев",
+        "addressRegion": "МОГИЛЕВСКАЯ ОБЛАСТЬ",
+        "streetAddress": "ул. Пономаренко "
+       }
+      },
+      {
+       "@context": "https://schema.org/",
+       "@type": "SingleFamilyResidence",
+       "@id": "https://domovita.by/gorodschina/cottages/sale/ul-solnecnaa-2-a-1-14",
+       "additionalType": "https://www.productontology.org/id/Real_estate",
+       "name": "1-этажный дом, д. Городщина, Могилевский р-н, ул. Солнечная 2-я",
+       "url": "https://domovita.by/gorodschina/cottages/sale/ul-solnecnaa-2-a-1-14",
+       "logo": {
+        "@type": "ImageObject",
+        "image": "https://domovita.by/images/logo.svg"
+       },
+       "floorSize": "160",
+       "branchCode": "664922",
+       "telephone": "+375 (29) 770-73-64",
+       "description": "В продаже незавершенное законсервированое капитальное строение д. Городщина, ул. 2-ая Солнечная. \nОбщая площадь 160 м.кв., кухня 22.52 м.кв.  \nУчасток 8 соток. \nОкна ПВХ. \nКанализация центральная, вода центральная - в доме, электричество разведено. \nУчасток не огорожен. \n\nОстальную информацию вы можете получить по номеру,указанному в объявлении. \nПоказ возможен по предварительной договоренности.\n\nДоговор 124/16 от 29.07.2026 г.\n\nОДО «Юриэлт», УНП 101214439\nЗарегистрировано решением Минского горисполкома № 1557 от 28.12.2000\nг.Минск, ул.Комсомольская, д.5А-7\nЛицензия Министерства юстиции Республики Беларусь № 02240/8 от 17.02.2005 (бессрочная) на право осуществления деятельности по оказанию юридических услуг - риэлтерских услуг.",
+       "image": {
+        "@type": "ImageObject",
+        "thumbnail": "https://s.domovita.by/images/5e/09860f719cdffa734fec4f6f1678cff6.mini.webp",
+        "url": "https://s.domovita.by/images/5e/09860f719cdffa734fec4f6f1678cff6.webp"
+       },
+       "geo": {
+        "@type": "GeoCoordinates",
+        "addressCountry": "Belarus",
+        "latitude": "53.9117",
+        "longitude": "30.258"
+       },
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Городщина",
+        "addressRegion": "МОГИЛЕВСКАЯ ОБЛАСТЬ",
+        "streetAddress": "ул. Солнечная 2-я "
+       }
+      },
+      {
+       "@context": "https://schema.org/",
+       "@type": "SingleFamilyResidence",
+       "@id": "https://domovita.by/gorodschina/cottages/sale/mogilevskij-r-n-2-223",
+       "additionalType": "https://www.productontology.org/id/Real_estate",
+       "name": "2-этажный дом, д. Городщина, Могилевский р-н",
+       "url": "https://domovita.by/gorodschina/cottages/sale/mogilevskij-r-n-2-223",
+       "logo": {
+        "@type": "ImageObject",
+        "image": "https://domovita.by/images/logo.svg"
+       },
+       "numberOfRooms": "4",
+       "floorSize": "395",
+       "branchCode": "664878",
+       "telephone": "+375 (29) 770-73-64",
+       "description": "Участок с домом в Могилёве (район Областной больницы), ул. М. Смотрицкого.\n\nДом 2025 года постройки, с общей площадью 395 кв.м., 5 больших комнат, 3 санузла, котельная. На данный момент на этапе введения в эксплуатацию. Расположен в очень красивом живописном месте, с хорошими перспективными соседями. Не далеко от центральной дороги, рядом остановка общественного транспорта. Хороший асфальтированный подъезд. Участок 10.5 соток - ровный, что позволит сделать интересный ландшафтный дизан. Огорожен забором. \nКоммуникации: газовое отопление, центральный водопровод, центральная канализация.\nБолее подробную информацию можно узнать по указанному номеру.\nПросмотр дома возможен по предварительной договоренности. В удобное для Вас время.\nТорг уместен.\n\nДоговор № 128/16 от 18.09.2025 г.\n\nОДО «Юриэлт», УНП 101214439,\nЛицензия Министерства юстиции РБ N°02240/8 от 17.02.2005 года (бессрочная) на право осуществления деятельности по оказанию юридических услуг - риэлтерских услуг.",
+       "image": {
+        "@type": "ImageObject",
+        "thumbnail": "https://s.domovita.by/images/79/214e3d7d1d475467246bdf2882ced0d1.mini.webp",
+        "url": "https://s.domovita.by/images/79/214e3d7d1d475467246bdf2882ced0d1.webp"
+       },
+       "geo": {
+        "@type": "GeoCoordinates",
+        "addressCountry": "Belarus",
+        "latitude": "53.9101",
+        "longitude": "30.2645"
+       },
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Городщина",
+        "addressRegion": "МОГИЛЕВСКАЯ ОБЛАСТЬ",
+        "streetAddress": ""
+       }
+      },
+      {
+       "@context": "https://schema.org/",
+       "@type": "SingleFamilyResidence",
+       "@id": "https://domovita.by/d-pavlovka-6/cottages/sale/ul-centralnaa-1-3711",
+       "additionalType": "https://www.productontology.org/id/Real_estate",
+       "name": "1-этажный дом, д. Павловка, Могилевский р-н, ул. Центральная",
+       "url": "https://domovita.by/d-pavlovka-6/cottages/sale/ul-centralnaa-1-3711",
+       "logo": {
+        "@type": "ImageObject",
+        "image": "https://domovita.by/images/logo.svg"
+       },
+       "numberOfRooms": "1",
+       "floorSize": "37.1",
+       "branchCode": "664881",
+       "telephone": "+375 (29) 770-73-64",
+       "description": "В уютном месте, на берегу Днепра в продаже дом 2023 г.п. с участком 15 соток. По адресу: Могилевская обл. д. Павловка ,ул. Центральная (4 км от Могилёва)\n\nДом 1-этажный ,общая площадь 37,1,жилая  16,6 кв.м., кухня 13 кв.м., материал- бревенчатый, крыша еврошифер.\n\nКоммуникации: вода-скважина,отопление-печное,канализация-местная.\n\nДом полностью готов к проживанию.Имеется в доме печь.Так же есть терраса.Дом светлый,уютный.\n\nУчасток ухожен и очень просторный, есть зона барбекю.С участка открываются шикарные виды, что лучше при просмотреи ощутить весь спектр положительных эмоций.\n\nПросмотр дома возможен в любое удобное для вас время по предварительной договоренности.       \n\nДоговор № 208/16 от 18.11.2026 г.\nОДО «Юриэлт», УНП 101214439\nЗарегистрировано решением Минского горисполкома № 1557 от 28.12.2000\nг.Минск, ул.Комсомольская, д.5А-7\nЛицензия Министерства юстиции Республики Беларусь № 02240/8 от 17.02.2005 (бессрочная) на право осуществления деятельности по оказанию юридических  услуг - риэлтерских услуг.",
+       "image": {
+        "@type": "ImageObject",
+        "thumbnail": "https://s.domovita.by/images/58/d735fd99f96a8b9f2c4bdf9f68ad31f9.mini.webp",
+        "url": "https://s.domovita.by/images/58/d735fd99f96a8b9f2c4bdf9f68ad31f9.webp"
+       },
+       "geo": {
+        "@type": "GeoCoordinates",
+        "addressCountry": "Belarus",
+        "latitude": "53.987",
+        "longitude": "30.4019"
+       },
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Павловка",
+        "addressRegion": "МОГИЛЕВСКАЯ ОБЛАСТЬ",
+        "streetAddress": "ул. Центральная "
+       }
+      },
+      {
+       "@context": "https://schema.org/",
+       "@type": "SingleFamilyResidence",
+       "@id": "https://domovita.by/d-ilinka-4/cottages/sale/ul-urozajnaa-1-8",
+       "additionalType": "https://www.productontology.org/id/Real_estate",
+       "name": "1-этажный дом, д. Ильинка, Могилевский р-н, ул. Урожайная",
+       "url": "https://domovita.by/d-ilinka-4/cottages/sale/ul-urozajnaa-1-8",
+       "logo": {
+        "@type": "ImageObject",
+        "image": "https://domovita.by/images/logo.svg"
+       },
+       "floorSize": "55.3",
+       "branchCode": "663699",
+       "telephone": "+375 (44) 769-22-12",
+       "description": "Продаётся жилой дом в д. Ильинка по улице Урожайная — всего 5 км от Могилёва! Мечтаете о собственном доме с участком, садом и местом для отдыха на природе, но при этом хотите оставаться недалеко от города? Этот вариант заслуживает Вашего внимания!О доме: Год постройки — 2008.Материал стен — блок, облицованный кирпичом.Крыша — шифер.Общая площадь — 55.3 кв. м. Жилая площадь — 35.0 кв. м.Все необходимые коммуникации для комфортной жизни: Газовое отопление. Собственная скважина для водоснабжения. Канализация — септик. Санузел расположен непосредственно в доме.Участок 20 соток — простор для Ваших идей! На территории уже есть всё для загородной жизни: - сад, где можно наслаждаться урожаем; - гараж для автомобиля и хранения вещей; - баня для отдыха и восстановления сил; - теплица для выращивания собственных овощей и зелени. Почему стоит обратить внимание на этот дом?Всего 5 км до Могилёва. Газовое отопление и собственное водоснабжение. Просторный участок для сада, огорода и отдыха. Дополнительные постройки, которые делают загородную жизнь ещё комфортнее. Это возможность обрести свой уголок за городом, где можно наслаждаться тишиной, выращивать урожай, проводить время с близкими и отдыхать от городской суеты.Договор 47/1 от 14.10.2026 ООО &quot;Агентство недвижимости &quot;Метражи&quot;, лицензия N 02240/535 от 13.03.2026 г.",
+       "image": {
+        "@type": "ImageObject",
+        "thumbnail": "https://s.domovita.by/images/f1/f09073ad3debbd31975bc1da0f3f61bf.mini.webp",
+        "url": "https://s.domovita.by/images/f1/f09073ad3debbd31975bc1da0f3f61bf.webp"
+       },
+       "geo": {
+        "@type": "GeoCoordinates",
+        "addressCountry": "Belarus",
+        "latitude": "53.9706",
+        "longitude": "30.2267"
+       },
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Ильинка",
+        "addressRegion": "МОГИЛЕВСКАЯ ОБЛАСТЬ",
+        "streetAddress": "ул. Урожайная "
+       }
+      },
+      {
+       "@context": "https://schema.org/",
+       "@type": "SingleFamilyResidence",
+       "@id": "https://domovita.by/nikolaevka-2/cottages/sale/ul-poctovaa-6",
+       "additionalType": "https://www.productontology.org/id/Real_estate",
+       "name": "1-этажный дом, д. Николаевка-2, Могилевский р-н, ул. Почтовая",
+       "url": "https://domovita.by/nikolaevka-2/cottages/sale/ul-poctovaa-6",
+       "logo": {
+        "@type": "ImageObject",
+        "image": "https://domovita.by/images/logo.svg"
+       },
+       "floorSize": "56",
+       "branchCode": "664548",
+       "telephone": "+375 (29) 666-84-46, +375 (29) 176-53-90",
+       "description": "Просторный участок 17 соток с кирпичным домом и хозпостройкой в д. Николаевка 2 (Могилевский р-н)\n\nПродается перспективный загородный участок площадью 17 соток с капитальным кирпичным домом и добротной блочной хозпостройкой в д. Николаевка 2 Могилевский район — всего в 5–10 минутах езды от города!\n\nПреимущества объекта:\n• Участок: 17 соток, правильной формы, ровный. Достаточно места для обустройства сада, огорода, зоны отдыха, бани, беседки или расширения застройки. Земля в частной собственности.\n\n• Дом: капитальный, стены выполнены из кирпича — надежный, долговечный материал   • Хозпостройка: просторное блочное строение — отлично подойдет под мастерскую, гараж, баню, склад или содержание хозяйства.\n\n• Локация и подъезд: удобный круглогодичный подъезд, асфальтированная дорога до самого дома и участка. Регулярное транспортное сообщение с Могилевом (автобус и маршрутка). Живописное, тихое место для постоянного проживания или отдыха от городской суеты , до Днепра не далеко\n\nЧистая продажа, документы готовы к сделке.\n\nМестоположение: Могилевский р-н, д. Николаевка2 , Почтовая .31",
+       "image": {
+        "@type": "ImageObject",
+        "thumbnail": "https://s.domovita.by/images/8d/0734369d336159e89bed0747092b4856.mini.webp",
+        "url": "https://s.domovita.by/images/8d/0734369d336159e89bed0747092b4856.webp"
+       },
+       "geo": {
+        "@type": "GeoCoordinates",
+        "addressCountry": "Belarus",
+        "latitude": "53.9533",
+        "longitude": "30.3832"
+       },
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Николаевка-2",
+        "addressRegion": "МОГИЛЕВСКАЯ ОБЛАСТЬ",
+        "streetAddress": "ул. Почтовая 31"
+       }
+      },
+      {
+       "@context": "https://schema.org/",
+       "@type": "SingleFamilyResidence",
+       "@id": "https://domovita.by/buyinichi/cottages/sale/ul-dneprovskaa-1-24",
+       "additionalType": "https://www.productontology.org/id/Real_estate",
+       "name": "1-этажный дом, аг. Буйничи, Могилевский р-н, ул. Днепровская",
+       "url": "https://domovita.by/buyinichi/cottages/sale/ul-dneprovskaa-1-24",
+       "logo": {
+        "@type": "ImageObject",
+        "image": "https://domovita.by/images/logo.svg"
+       },
+       "numberOfRooms": "1",
+       "floorSize": "27",
+       "branchCode": "660084",
+       "telephone": "+375 (29) 699-66-54",
+       "description": "Продажа жилого дома с земельным участком 21 сотка. Удобное месторасположение дома, позволяет использовать как для круглогодичного проживания,  так и для дачи, много зелени и рядом река Днепр.Дом расположен Беларусь, Могилевский район агрогородок Буйничи, ул. Днепровская.  Агрогородок Буйничи граничит с областным городом Могилёв, это ближайший пригород.В доме есть новая печь с лежанкой, вода, электричество (новые столбы по улице).Участок 21,24 сотки, статус земельного участка- право пожизненного наследуемого владения (ПНВ). Участок ровный,без косогора и неровностей.До остановки маршрутки 3-4 минут пешком, до большой остановки общественного транспорта 10-12 минут пешком.Рядом расположен сельсовет, продуктовый магазин, музыкальная школа, общеобразовательная школа - 11 лет обучения. Дом бревенчатый, ошалёван, 1958 года постройки.Крыша шифер новая, заменена со стропильной системой 2 года назад.Полы деревянные, новые заменены. Потолок подшит новой доской. Вода в доме, канализации нет, возможно оборудовать местную. До ветки центрального газопровода 75 метров.Ванны и туалета в доме нет. Отопление - новая печь с лежанкой. Сейчас в доме никто не проживает.Общая площадь дома 27,4 м.кв.Высота потолков в доме 2,3м.Окна деревянные.На участке расположен хозблок- сарай, баня с предбанником. Хозблок блочный.В шаговой доступности река Днепр.Дом под реконструкцию.Возможна продажа за наличный и безналичный расчёт, работаем с жилищным балансом, кредитом банка.Договор на оказание риэлтерских услуг от 05.06. 2026г, номер 23/4.ЧРУП&quot;Агенство недвижимости &quot;Дом для Вас&quot;, лицензия министерства юстиции РБ От 6 мая 2006г, бессрочная.#купитьдоммогилев #рекомендуемые #риэлтермогилев #риэлтор#агентствонедвижимостимогилев",
+       "image": {
+        "@type": "ImageObject",
+        "thumbnail": "https://s.domovita.by/images/cd/3b33b48986fdbaeefab55e64ed68c551.mini.webp",
+        "url": "https://s.domovita.by/images/cd/3b33b48986fdbaeefab55e64ed68c551.webp"
+       },
+       "geo": {
+        "@type": "GeoCoordinates",
+        "addressCountry": "Belarus",
+        "latitude": "53.8515",
+        "longitude": "30.2686"
+       },
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Буйничи",
+        "addressRegion": "МОГИЛЕВСКАЯ ОБЛАСТЬ",
+        "streetAddress": "ул. Днепровская "
+       }
+      },
+      {
+       "@context": "https://schema.org/",
+       "@type": "SingleFamilyResidence",
+       "@id": "https://domovita.by/taranovo/cottages/sale/ul-molodeznaa-45",
+       "additionalType": "https://www.productontology.org/id/Real_estate",
+       "name": "1-этажный дом, д. Тараново, Могилевский р-н, ул. Молодежная",
+       "url": "https://domovita.by/taranovo/cottages/sale/ul-molodeznaa-45",
+       "logo": {
+        "@type": "ImageObject",
+        "image": "https://domovita.by/images/logo.svg"
+       },
+       "numberOfRooms": "3",
+       "floorSize": "93.9",
+       "branchCode": "658563",
+       "telephone": "+375 (44) 739-18-64",
+       "description": "Продаётся готовый дом площадью 93,9 м² с участком 22,5 сотки в 6 км от Могилёва.\nПродаётся дом в деревне Тараново, агрогородок Кадино, Могилёвского района. До города всего 6 километров, но здесь тихо, уютно и нет городской суеты. Дом полностью готов к проживанию — заезжайте хоть завтра.\nПлощадь дома — 93,9 квадратных метра. Стены из силикатных блоков, обложен белым кирпичом. Между первым и вторым этажом железобетонное перекрытие, (можно обустроить 2 этаж по своему усмотрению). Перегородки в доме из кирпича. Крыша из классического шифера, сделаны отливы. Очень удобно, что у дома два выхода: один ведёт во внутренний двор, второй — на внешний фасад.\nКоммуникации центральные подведены в дом: газ, электричество, вода. Канализация местная. Установлен новый двухконтурный котёл.\nВнутри очень хорошая планировка. Все комнаты изолированные и большой площадью. Просторная кухня 18,1 метра, со встроенной техникой: газовая варочная панель, духовой шкаф и посудомоечная машина. Во всех комнатах уложен ламинат, стены оклеены обоями. Ванная комната оборудована душевой кабинкой, санузел отдельный, на стенах и на полу керамогранит. Есть отдельная котельная и кладовая.\nЗемля в пожизненно наследуемом владении. Участок 22,5 соток ровный, сухой, огорожен со стороны улицы забором из металлопрофиля. Установлены удобные откатные ворота для заезда автомобиля. На участке растут плодово-ягодные деревья и кусты. Отдельно построен большой блочный сарай с навесом и уборной. Погреб 2,0*1,6 м. с железобетонным перекрытием, стены бетонные. Построен гараж, баня.\nТранспортная доступность: остановка общественного транспорта в двух-трёх минутах ходьбы от дома. Ходят частые рейсы пригородного автобуса и маршрутка. Инфраструктура тоже рядом: в 20 минутах пешком магазин, пункт выдачи Wildberries, ФАП, банкомат, отделение Сберкассы, почта, детский сад, школа и церковь. Всё необходимое под рукой, а сам дом стоит в тихом, зелёном месте.\nЭто отличный вариант для семьи с детьми или для тех, кто устал от города, но не хочет терять доступ ко всем благам цивилизации. Дом готов к комфортной жизни. Просмотр по предварительной договоренности.\nТорг возможен после осмотра.",
+       "image": {
+        "@type": "ImageObject",
+        "thumbnail": "https://s.domovita.by/images/ec/c7e636c3fb0f19583d18b4620b73e222.mini.webp",
+        "url": "https://s.domovita.by/images/ec/c7e636c3fb0f19583d18b4620b73e222.webp"
+       },
+       "geo": {
+        "@type": "GeoCoordinates",
+        "addressCountry": "Belarus",
+        "latitude": "53.8813",
+        "longitude": "30.4897"
+       },
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Тараново",
+        "addressRegion": "МОГИЛЕВСКАЯ ОБЛАСТЬ",
+        "streetAddress": "ул. Молодежная "
+       }
+      },
+      {
+       "@context": "https://schema.org/",
+       "@type": "SingleFamilyResidence",
+       "@id": "https://domovita.by/buyinichi/cottages/sale/mogilevskij-r-n-1-285",
+       "additionalType": "https://www.productontology.org/id/Real_estate",
+       "name": "1-этажный дом, аг. Буйничи, Могилевский р-н",
+       "url": "https://domovita.by/buyinichi/cottages/sale/mogilevskij-r-n-1-285",
+       "logo": {
+        "@type": "ImageObject",
+        "image": "https://domovita.by/images/logo.svg"
+       },
+       "numberOfRooms": "2",
+       "floorSize": "43",
+       "branchCode": "657234",
+       "telephone": "+375 (44) 790-77-55, +375 (44) 790-77-55",
+       "description": "В живописном агрогородке Буйничи выставлена на продажу дом. Который возведён из современных газосиликатных блоков, что обещает долговечность и тепло, а надёжная крыша гарантирует защиту от любых капризов природы.\n\nОбщая площадь дома составляет 43 квадратных метра, что делает его компактным и функциональным. Внутри дома уже проведено электрическое отопление, гарантирующее тепло и уют в холодные месяцы, а так же подведена вода, обеспечивающая всеми удобства. Этот дом- прекрасная стартовая точка для создания идеальной загородной жизни.\nА расположение дома на 13 сотках земли предлагает хорошую возможность для ландшафтного дизайна, садоводства или простого обустройства личного уголка для отдыха. Приглашаем на просмотр.\n",
+       "image": {
+        "@type": "ImageObject",
+        "thumbnail": "https://s.domovita.by/images/a9/0afe0583e04e536536a30ca2c0f5edc9.mini.webp",
+        "url": "https://s.domovita.by/images/a9/0afe0583e04e536536a30ca2c0f5edc9.webp"
+       },
+       "geo": {
+        "@type": "GeoCoordinates",
+        "addressCountry": "Belarus",
+        "latitude": "53.8512",
+        "longitude": "30.2636"
+       },
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Буйничи",
+        "addressRegion": "МОГИЛЕВСКАЯ ОБЛАСТЬ",
+        "streetAddress": ""
+       }
+      },
+      {
+       "@context": "https://schema.org/",
+       "@type": "SingleFamilyResidence",
+       "@id": "https://domovita.by/sumarokovo/cottages/sale/mogilevskij-r-n-1-208",
+       "additionalType": "https://www.productontology.org/id/Real_estate",
+       "name": "1-этажный дом, д. Сумароково, Могилевский р-н",
+       "url": "https://domovita.by/sumarokovo/cottages/sale/mogilevskij-r-n-1-208",
+       "logo": {
+        "@type": "ImageObject",
+        "image": "https://domovita.by/images/logo.svg"
+       },
+       "floorSize": "45",
+       "branchCode": "650632",
+       "telephone": "+375 (29) 733-59-49",
+       "description": "Участок с домом в живописном месте!!! Продается или обменивается на однокомнатную квартиру в Могилеве!!!Участок 25 соток + 8 соток собственный пруд. Участок обрабатывается, находится в 6-ти километрах от города в деревне Сумароково. На участке стоит деревянный дом, сруб перебирали, окна ПВХ, вода в доме, подведено действующее 3-хфазное электричество и действующее электроотопление (новому собственнику только поменять лицевой счет) . В конце участка собственный пруд с рыбой ( запустили в этом году)  также в нем можно купаться.Крайний участок, хороший подъезд. В деревне есть все необходимое для жизни : 2 магазина, детский сад, в школу возит автобус.Можно рассмотреть как вариант Агро бизнеса.Готовы рассмотреть все варианты, подробности по телефону",
+       "image": {
+        "@type": "ImageObject",
+        "thumbnail": "https://s.domovita.by/images/f9/7faf913a406493d908a91cff9172aef4.mini.webp",
+        "url": "https://s.domovita.by/images/f9/7faf913a406493d908a91cff9172aef4.webp"
+       },
+       "geo": {
+        "@type": "GeoCoordinates",
+        "addressCountry": "Belarus",
+        "latitude": "53.9663",
+        "longitude": "30.1936"
+       },
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Сумароково",
+        "addressRegion": "МОГИЛЕВСКАЯ ОБЛАСТЬ",
+        "streetAddress": ""
+       }
+      }
+     ]
+    ]
+   },
+   "listingCardsFromSSR": {
+    "totalCount": 22,
+    "items": [
+     {
+      "id": 659022,
+      "unid": null,
+      "status": "Active",
+      "date_reception": "2026-05-06 22:58:43",
+      "date_revision": "2026-05-06",
+      "description": "",
+      "agency": null,
+      "address": {
+       "coords": {
+        "position_x": 53.8632,
+        "position_y": 30.4408
+       },
+       "town": {
+        "id": 23660,
+        "name": "Могилев",
+        "type": "г.",
+        "slug": "mogilev",
+        "stateRegion": {
+         "slug": "mogilevskaya-oblast",
+         "name": "Могилевская область"
+        }
+       },
+       "metro": null,
+       "district": {
+        "id": 29,
+        "name": "Октябрьский район",
+        "short_form_link": null,
+        "subDistrict": {
+         "id": 349,
+         "name": "Боровка"
+        }
+       },
+       "house_number": "1А",
+       "street_name": "пер. Маневича 1-й",
+       "street_short_form_link": null
+      },
+      "title": "1-этажный дом, г. Могилев, Могилевский р-н, пер. Маневича 1-й",
+      "price_history": [],
+      "photos": [
+       {
+        "url": "https://s.domovita.by/images/d2/fa8f457f5f524b4c71ceb9667644ce17.webp",
+        "url_mini": "https://s.domovita.by/images/d2/fa8f457f5f524b4c71ceb9667644ce17.mini.webp",
+        "url_mob": "https://s.domovita.by/images/d2/fa8f457f5f524b4c71ceb9667644ce17.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/42/4bdfa7b06ffd213bc780ded6a3bc6221.webp",
+        "url_mini": "https://s.domovita.by/images/42/4bdfa7b06ffd213bc780ded6a3bc6221.mini.webp",
+        "url_mob": "https://s.domovita.by/images/42/4bdfa7b06ffd213bc780ded6a3bc6221.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/78/8cd1f5a3ae3d656f8e7e43dc5565b783.webp",
+        "url_mini": "https://s.domovita.by/images/78/8cd1f5a3ae3d656f8e7e43dc5565b783.mini.webp",
+        "url_mob": "https://s.domovita.by/images/78/8cd1f5a3ae3d656f8e7e43dc5565b783.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/c9/16354f56f976c87ad2d175a2246210b4.webp",
+        "url_mini": "https://s.domovita.by/images/c9/16354f56f976c87ad2d175a2246210b4.mini.webp",
+        "url_mob": "https://s.domovita.by/images/c9/16354f56f976c87ad2d175a2246210b4.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/ef/401f46fb797442c76a27f309182b7cce.webp",
+        "url_mini": "https://s.domovita.by/images/ef/401f46fb797442c76a27f309182b7cce.mini.webp",
+        "url_mob": "https://s.domovita.by/images/ef/401f46fb797442c76a27f309182b7cce.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/49/5220931b9244cbcde6dd227869a8f1ce.webp",
+        "url_mini": "https://s.domovita.by/images/49/5220931b9244cbcde6dd227869a8f1ce.mini.webp",
+        "url_mob": "https://s.domovita.by/images/49/5220931b9244cbcde6dd227869a8f1ce.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/0f/035d50132828d4ed688c600cbcad5279.webp",
+        "url_mini": "https://s.domovita.by/images/0f/035d50132828d4ed688c600cbcad5279.mini.webp",
+        "url_mob": "https://s.domovita.by/images/0f/035d50132828d4ed688c600cbcad5279.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/45/8199a60961b4fb3d3da8f0926c6ed16f.webp",
+        "url_mini": "https://s.domovita.by/images/45/8199a60961b4fb3d3da8f0926c6ed16f.mini.webp",
+        "url_mob": "https://s.domovita.by/images/45/8199a60961b4fb3d3da8f0926c6ed16f.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/a1/3f49be8b935882cb176e82dbdc71e149.webp",
+        "url_mini": "https://s.domovita.by/images/a1/3f49be8b935882cb176e82dbdc71e149.mini.webp",
+        "url_mob": "https://s.domovita.by/images/a1/3f49be8b935882cb176e82dbdc71e149.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/1e/6e1f112f41cb45663f09742ee9267a1b.webp",
+        "url_mini": "https://s.domovita.by/images/1e/6e1f112f41cb45663f09742ee9267a1b.mini.webp",
+        "url_mob": "https://s.domovita.by/images/1e/6e1f112f41cb45663f09742ee9267a1b.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/43/256222311e4a2e7f625294368097ce3d.webp",
+        "url_mini": "https://s.domovita.by/images/43/256222311e4a2e7f625294368097ce3d.mini.webp",
+        "url_mob": "https://s.domovita.by/images/43/256222311e4a2e7f625294368097ce3d.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/d2/9b82120bfcbdea7f90e3b38a6d393a06.webp",
+        "url_mini": "https://s.domovita.by/images/d2/9b82120bfcbdea7f90e3b38a6d393a06.mini.webp",
+        "url_mob": "https://s.domovita.by/images/d2/9b82120bfcbdea7f90e3b38a6d393a06.mobi.webp"
+       }
+      ],
+      "url": "https://domovita.by/mogilev/cottages/sale/per-manevica-1-j-1",
+      "type": "OCottagesSale",
+      "owner_type": "",
+      "user_id": 312772,
+      "is_favorite": false,
+      "isVipColor": false,
+      "is_vip": 2,
+      "youtube_link": null,
+      "video_360_link": null,
+      "is_chat_enabled": false,
+      "extra_info_comments": {
+       "internet": "Интернет",
+       "les": "Лес",
+       "magazin": "Магазин",
+       "garage": "Гараж"
+      },
+      "area": {
+       "total": 82.5,
+       "living": 57.8,
+       "kitchen": 9.35
+      },
+      "area_ground": 7.5,
+      "buiding_levels": 1,
+      "walls_material": "кирпич",
+      "roof_material": "Шифер",
+      "heating": "газовое",
+      "water": "Центральное",
+      "sewer": "Есть",
+      "gas": "В доме",
+      "building_percent": 100,
+      "building_year": 1982,
+      "is_half_house": 0,
+      "electro": 1,
+      "direction_name": null,
+      "town_distance": null,
+      "is_new": false,
+      "tags_list": null,
+      "repair_state": "Косметический",
+      "rooms": 5,
+      "separate_rooms": null,
+      "object_type": "Дом",
+      "hasPhone": null,
+      "contract_number": null,
+      "contacts": {
+       "phones": [
+        "(29) 642-42-97"
+       ],
+       "email": null,
+       "viber_phone": null,
+       "contact_name": null,
+       "role": "",
+       "period_on_site": ""
+      },
+      "price": {
+       "USD": 85000,
+       "BYN": 255586.5,
+       "EUR": 79577.3398,
+       "RUB": 6969717.2152
+      },
+      "ads_text": null
+     },
+     {
+      "id": 645629,
+      "unid": null,
+      "status": "Active",
+      "date_reception": "2025-02-11 09:58:07",
+      "date_revision": "2025-04-15",
+      "description": "",
+      "agency": null,
+      "address": {
+       "coords": {
+        "position_x": 53.8976,
+        "position_y": 30.3094
+       },
+       "town": {
+        "id": 23660,
+        "name": "Могилев",
+        "type": "г.",
+        "slug": "mogilev",
+        "stateRegion": {
+         "slug": "mogilevskaya-oblast",
+         "name": "Могилевская область"
+        }
+       },
+       "metro": null,
+       "district": {
+        "id": 28,
+        "name": "Ленинский район",
+        "short_form_link": null,
+        "subDistrict": {
+         "id": 346,
+         "name": "Фестивальный"
+        }
+       },
+       "house_number": null,
+       "street_name": "пер. Ивановский",
+       "street_short_form_link": null
+      },
+      "title": "1-этажный дом, г. Могилев, Могилевский р-н, пер. Ивановский",
+      "price_history": [],
+      "photos": [
+       {
+        "url": "https://s.domovita.by/images/0e/4bcc4c3e785ab3f195702f693ec1be30.webp",
+        "url_mini": "https://s.domovita.by/images/0e/4bcc4c3e785ab3f195702f693ec1be30.mini.webp",
+        "url_mob": "https://s.domovita.by/images/0e/4bcc4c3e785ab3f195702f693ec1be30.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/00/267a39efdcf9ca3f777bb9c813826a98.webp",
+        "url_mini": "https://s.domovita.by/images/00/267a39efdcf9ca3f777bb9c813826a98.mini.webp",
+        "url_mob": "https://s.domovita.by/images/00/267a39efdcf9ca3f777bb9c813826a98.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/e9/b3f3efe16c6be201068e7139366df7dd.webp",
+        "url_mini": "https://s.domovita.by/images/e9/b3f3efe16c6be201068e7139366df7dd.mini.webp",
+        "url_mob": "https://s.domovita.by/images/e9/b3f3efe16c6be201068e7139366df7dd.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/86/5fdd07a790bf8ba8abc4dd88770e8ba8.webp",
+        "url_mini": "https://s.domovita.by/images/86/5fdd07a790bf8ba8abc4dd88770e8ba8.mini.webp",
+        "url_mob": "https://s.domovita.by/images/86/5fdd07a790bf8ba8abc4dd88770e8ba8.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/bb/78c2b03171cf7f50dd9a5d334bde69a8.webp",
+        "url_mini": "https://s.domovita.by/images/bb/78c2b03171cf7f50dd9a5d334bde69a8.mini.webp",
+        "url_mob": "https://s.domovita.by/images/bb/78c2b03171cf7f50dd9a5d334bde69a8.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/e5/0013acecbf0873fa00532fa32212c74e.webp",
+        "url_mini": "https://s.domovita.by/images/e5/0013acecbf0873fa00532fa32212c74e.mini.webp",
+        "url_mob": "https://s.domovita.by/images/e5/0013acecbf0873fa00532fa32212c74e.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/71/a37aed9cba139dc1d7fc968ddbac00dc.webp",
+        "url_mini": "https://s.domovita.by/images/71/a37aed9cba139dc1d7fc968ddbac00dc.mini.webp",
+        "url_mob": "https://s.domovita.by/images/71/a37aed9cba139dc1d7fc968ddbac00dc.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/7d/cf0b44675f419c43fe02fe3a67fb081a.webp",
+        "url_mini": "https://s.domovita.by/images/7d/cf0b44675f419c43fe02fe3a67fb081a.mini.webp",
+        "url_mob": "https://s.domovita.by/images/7d/cf0b44675f419c43fe02fe3a67fb081a.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/b0/1b9a5bc53f4abccff7bc8fb94f2a82a1.webp",
+        "url_mini": "https://s.domovita.by/images/b0/1b9a5bc53f4abccff7bc8fb94f2a82a1.mini.webp",
+        "url_mob": "https://s.domovita.by/images/b0/1b9a5bc53f4abccff7bc8fb94f2a82a1.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/24/56165f4dd9a585291a2eb848b01f8e78.webp",
+        "url_mini": "https://s.domovita.by/images/24/56165f4dd9a585291a2eb848b01f8e78.mini.webp",
+        "url_mob": "https://s.domovita.by/images/24/56165f4dd9a585291a2eb848b01f8e78.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/cb/ab261620951d6ac341e8b35e6b52f235.webp",
+        "url_mini": "https://s.domovita.by/images/cb/ab261620951d6ac341e8b35e6b52f235.mini.webp",
+        "url_mob": "https://s.domovita.by/images/cb/ab261620951d6ac341e8b35e6b52f235.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/12/104ea641a8646287e93d4cad137b5ba6.webp",
+        "url_mini": "https://s.domovita.by/images/12/104ea641a8646287e93d4cad137b5ba6.mini.webp",
+        "url_mob": "https://s.domovita.by/images/12/104ea641a8646287e93d4cad137b5ba6.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/72/34f80b56257fe5218064a226df9c2ea2.webp",
+        "url_mini": "https://s.domovita.by/images/72/34f80b56257fe5218064a226df9c2ea2.mini.webp",
+        "url_mob": "https://s.domovita.by/images/72/34f80b56257fe5218064a226df9c2ea2.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/5a/f2ba84d0207781f47539afbcc8b544fc.webp",
+        "url_mini": "https://s.domovita.by/images/5a/f2ba84d0207781f47539afbcc8b544fc.mini.webp",
+        "url_mob": "https://s.domovita.by/images/5a/f2ba84d0207781f47539afbcc8b544fc.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/3d/9824269376c5108a0894d418cfb3b119.webp",
+        "url_mini": "https://s.domovita.by/images/3d/9824269376c5108a0894d418cfb3b119.mini.webp",
+        "url_mob": "https://s.domovita.by/images/3d/9824269376c5108a0894d418cfb3b119.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/11/32ce155ec98582c98bf9b3260fdc1d7a.webp",
+        "url_mini": "https://s.domovita.by/images/11/32ce155ec98582c98bf9b3260fdc1d7a.mini.webp",
+        "url_mob": "https://s.domovita.by/images/11/32ce155ec98582c98bf9b3260fdc1d7a.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/c7/4050d85bc36a6f06800a811759e576dc.webp",
+        "url_mini": "https://s.domovita.by/images/c7/4050d85bc36a6f06800a811759e576dc.mini.webp",
+        "url_mob": "https://s.domovita.by/images/c7/4050d85bc36a6f06800a811759e576dc.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/d9/590219e0767cf0b3a29d78999b5b9cd1.webp",
+        "url_mini": "https://s.domovita.by/images/d9/590219e0767cf0b3a29d78999b5b9cd1.mini.webp",
+        "url_mob": "https://s.domovita.by/images/d9/590219e0767cf0b3a29d78999b5b9cd1.mobi.webp"
+       },
+       {
+        "url": "https://s.domovita.by/images/96/6e938cdcbdeb512487059691944aaa0c.webp",
+        "url_mini": "https://s.domovita.by/images/96/6e938cdcbdeb512487059691944aaa0c.mini.webp",
+        "url_mob": "https://s.domovita.by/images/96/6e938cdcbdeb512487059691944aaa0c.mobi.webp"
+       }
+      ],
+      "url": "https://domovita.by/mogilev/cottages/sale/per-ivanovskij-1",
+      "type": "OCottagesSale",
+      "owner_type": "",
+      "user_id": 140581,
+      "is_favorite": false,
+      "isVipColor": false,
+      "is_vip": 2,
+      "youtube_link": null,
+      "video_360_link": null,
+      "is_chat_enabled": false,
+      "extra_info_comments": [],
+      "area": {
+       "total": 60,
+       "living": 37,
+       "kitchen": 12
+      },
+      "area_ground": 10,
+      "buiding_levels": 1,
+      "walls_material": "Дерево",
+      "roof_material": "Шифер",
+      "heating": "Печное",
+      "water": "Центральное",
+      "sewer": "1",
+      "gas": "В поселке",
+      "building_percent": 0,
+      "building_year": 1965,
+      "is_half_house": 0,
+      "electro": 1,
+      "direction_name": null,
+      "town_distance": null,
+      "is_new": false,
+      "tags_list": null,
+      "repair_state": "Косметический",
+      "rooms": 4,
+      "separate_rooms": null,
+      "object_type": "Дом",
+      "hasPhone": null,
+      "contract_number": null,
+      "contacts": {
+       "phones": [
+        "(29) 326-39-53"
+       ],
+       "email": null,
+       "viber_phone": "293263953",
+       "contact_name": null,
+       "role": "",
+       "period_on_site": ""
+      },
+      "price": {
+       "USD": 28000,
+       "BYN": 84193.2,
+       "EUR": 26213.7119,
+       "RUB": 2295906.8474
+      },
+      "ads_text": null
+     },
+     {
+      "id": 649575,
+      "unid": null,
+      "status": "Active",
+      "date_reception": "2025-05-24 16:24:08",
+      "date_revision": "2025-05-24",
+      "description": "",
+      "agency": null,
+      "address": {
+       "coords": {
+        "position_x": 53.8492,
+        "position_y": 30.2914
+       },
+       "town": {
+        "id": 23660,
+        "name": "Могилев",
+        "type": "г.",
+        "slug": "mogilev",
+        "stateRegion": {
+         "slug": "mogilevskaya-oblast",
+         "name": "Могилевская область"
+        }
+       },
+       "metro": null,
+       "district": {
+        "id": 29,
+        "name": "Октябрьский район",
+        "short_form_link": null,
+        "subDistrict": {
+         "id": 351,
+         "name": "Гребнево"
+        }
+       },
+       "house_number": "81",
+       "street_name": "ул. Заречная",
+       "street_short_form_link": null
+      },
+      "title": "-этажный дом, г. Могилев, Могилевский р-н, ул. Заречная",
+      "price_history": [],
+      "photos": [],
+      "url": "https://domovita.by/mogilev/cottages/sale/ul-zarecnaa-40",
+      "type": "OCottagesSale",
+      "owner_type": "",
+      "user_id": 2869,
+      "is_favorite": false,
+      "isVipColor": false,
+      "is_vip": 2,
+      "youtube_link": null,
+      "video_360_link": "",
+      "is_chat_enabled": false,
+      "extra_info_comments": {
+       "signalizacia": "Сигнализация",
+       "banay": "Баня",
+       "les": "Лес",
+       "vodoem": "Водоем",
+       "garage": "Гараж"
+      },
+      "area": {
+       "total": 60,
+       "living": 46,
+       "kitchen": 13
+      },
+      "area_ground": 15,
+      "buiding_levels": 1,
+      "walls_material": "блоки",
+      "roof_material": "Шифер",
+      "heating": "печное",
+      "water": "Колодец",
+      "sewer": "Нет",
+      "gas": "",
+      "building_percent": 100,
+      "building_year": 1979,
+      "is_half_house": 0,
+      "electro": 1,
+      "direction_name": null,
+      "town_distance": null,
+      "is_new": false,
+      "tags_list": null,
+      "repair_state": "",
+      "rooms": 3,
+      "separate_rooms": null,
+      "object_type": "Дом",
+      "hasPhone": null,
+      "contract_number": null,
+      "contacts": {
+       "phones": [
+        "(29) 310-59-39"
+       ],
+       "email": null,
+       "viber_phone": "293105939",
+       "contact_name": null,
+       "role": "",
+       "period_on_site": ""
+      },
+      "price": {
+       "USD": 29500,
+       "BYN": 88703.55,
+       "EUR": 27618.0179,
+       "RUB": 2418901.8571
+      },
+      "ads_text": "<p>Дом рядом с озером Броды</p>"
+     },
+     {
+      "id": 641184,
+      "unid": null,
+      "status": "Active",
+      "date_reception": "2024-09-23 15:44:45",
+      "date_revision": "2025-04-24",
+      "description": "",
+      "agency": null,
+      "address": {
+       "coords": {
+        "position_x": 53.936,
+        "position_y": 30.3407
+       },
+       "town": {
+        "id": 23660,
+        "name": "Могилев",
+        "type": "г.",
+        "slug": "mogilev",
+        "stateRegion": {
+         "slug": "mogilevskaya-oblast",
+         "name": "Могилевская область"
+        }
+       },
+       "metro": null,
+       "district": {
+        "id": 28,
+        "name": "Ленинский район",
+        "short_form_link": null,
+        "subDistrict": {
+         "id": 340,
+         "name": "Чапаева"
+        }
+       },
+       "house_number": null,
+       "street_name": "ул. Пономаренко",
+       "street_short_form_link": null
+      },
+      "title": "1-этажный дом, г. Могилев, Могилевский р-н, ул. Пономаренко",
+      "price_history": [
+       {
+        "price": {
+         "USD": 15000,
+         "BYN": 45103.5,
+         "EUR": 14043.06,
+         "RUB": 1229950.0968
+        },
+        "date": 1745520738,
+        "changePrice": {
+         "USD": 5000,
+         "BYN": 15034.5,
+         "EUR": 4681.02,
+         "RUB": 409983.3656
+        },
+        "isUp": false
+       },
+       {
+        "price": {
+         "USD": 20000,
+         "BYN": 60138,
+         "EUR": 18724.08,
+         "RUB": 1639933.4624
+        },
+        "date": 1727095485,
+        "changePrice": null,
+        "isUp": false
+       }
+      ],
+      "photos": [],
+      "url": "https://domovita.by/mogilev/cottages/sale/ul-ponomarenko-1-3",
+      "type": "OCottagesSale",
+      "owner_type": "",
+      "user_id": 2869,
+      "is_favorite": false,
+      "isVipColor": false,
+      "is_vip": 2,
+      "youtube_link": null,
+      "video_360_link": "",
+      "is_chat_enabled": false,
+      "extra_info_comments": [],
+      "area": {
+       "total": 62.9,
+       "living": 61,
+       "kitchen": null
+      },
+      "area_ground": 4,
+      "buiding_levels": 1,
+      "walls_material": "дерево",
+      "roof_material": "Шифер",
+      "heating": "",
+      "water": null,
+      "sewer": "",
+      "gas": "",
+      "building_percent": 100,
+      "building_year": 1957,
+      "is_half_house": 0,
+      "electro": 1,
+      "direction_name": null,
+      "town_distance": null,
+      "is_new": false,
+      "tags_list": null,
+      "repair_state": "Без отделки",
+      "rooms": 3,
+      "separate_rooms": null,
+      "object_type": "Дом",
+      "hasPhone": null,
+      "contract_number": null,
+      "contacts": {
+       "phones": [
+        "(29) 611-33-27"
+       ],
+       "email": null,
+       "viber_phone": null,
+       "contact_name": null,
+       "role": "",
+       "period_on_site": ""
+      },
+      "price": {
+       "USD": 15000,
+       "BYN": 45103.5,
+       "EUR": 14043.06,
+       "RUB": 1229950.0968
+      },
+      "ads_text": null
+     }
+    ]
+   },
+   "fastLinks": [
+    {
+     "href": "/mogilev/houses/sale",
+     "label": "Все"
+    },
+    {
+     "href": "/mogilevskiyi-rayion/houses/sale",
+     "label": "Коттеджи в Могилевском районе"
+    },
+    {
+     "href": "/mogilevskaya-oblast/houses/sale",
+     "label": "Коттеджи в Могилевской области"
+    }
+   ],
+   "newbuildingsList": [
+    {
+     "title": "Многоквартирный жилой дом №6 по улице Строителей",
+     "photo": "https://s.domovita.by/images/ed/bf4cb6abd81ec2f7f2c1189a909f4fec.mini.jpg",
+     "resale_property_link": "",
+     "new_property_link": "https://domovita.by/zk-zkmogilevstroiteley6"
+    },
+    {
+     "title": "Многоквартирный жилой дом переулка Тагильского №2",
+     "photo": "https://s.domovita.by/images/b7/ef4d60dae07e17eb46d17a089a0138be.mini.jpg",
+     "resale_property_link": "",
+     "new_property_link": "https://domovita.by/zk-zkmogilevtagil2"
+    },
+    {
+     "title": "Многоквартирный жилой дом №12 в микрорайоне «Спутник-2»",
+     "photo": "",
+     "resale_property_link": "",
+     "new_property_link": "https://domovita.by/zk-zkmogilevsputnik12"
+    },
+    {
+     "title": "ЖК на ул. Якубовского, 70",
+     "photo": "https://s.domovita.by/images/2f/c0ae160f15ad79d98e144a6075721ba0.mini.jpg",
+     "resale_property_link": "",
+     "new_property_link": "https://domovita.by/zk-mogilevzkyakubovskogo70"
+    }
+   ],
+   "realEstateMagazineList": [
+    {
+     "image": "https://s.domovita.by/images/2c/90b8e0aaa13575303ee33c293a5222bb.webp",
+     "title": "Ну мед! Смотрим уютные дома для зимних вечеров — под Минском и от $80 000",
+     "publication_date": "25 декабря 2026 г.",
+     "article_url": "https://domovita.by/news/nu-med-smotrim-uutnye-doma-dla-zimnih-vecerov-pod-minskom-i-ot-80-000"
+    },
+    {
+     "image": "https://s.domovita.by/images/82/14d196e6d0c5d7c3c11b8494c8fecd4b.webp",
+     "title": "Дерзко и масштабно: в минской сталинке выставили на продажу двушку со смелым лофтом",
+     "publication_date": "25 декабря 2026 г.",
+     "article_url": "https://domovita.by/news/derzko-i-masstabno-v-minskoj-stalinke-vystavili-na-prodazu-dvusku-so-smelym-loftom"
+    },
+    {
+     "image": "https://s.domovita.by/images/57/e43cb78e4cc22d361b6a489cc760f2c8.webp",
+     "title": "Без паркинга в нагрузку. У метро «Грушевка» распродают последние 9 однушек от $123 500",
+     "publication_date": "25 декабря 2026 г.",
+     "article_url": "https://domovita.by/news/bez-parkinga-v-nagruzku-u-metro-grusevka-rasprodaut-poslednie-9-odnusek-ot-123-500"
+    }
+   ],
+   "footerAdditionalLinks": [
+    {
+     "title": "Domovita.by",
+     "menuItems": [
+      {
+       "url": "https://domovita.by/about",
+       "text": "О проекте"
+      },
+      {
+       "url": "https://domovita.by/promo",
+       "text": "Реклама"
+      },
+      {
+       "url": "https://domovita.by/wiki",
+       "text": "Словарь терминов"
+      },
+      {
+       "url": "https://domovita.by/rules",
+       "text": "Правила для физлиц"
+      }
+     ]
+    }
+   ],
+   "showcaseOffersList": [],
+   "pageSettingsByPath": {
+    "session_config": {
+     "currency": "BYN"
+    },
+    "cookie_config": {
+     "approve_analytical": null,
+     "approve_advertising": null
+    },
+    "urlParams": {
+     "city": "mogilev",
+     "object": "houses",
+     "operation": "sale"
+    },
+    "route": "realty/index",
+    "form_params": [],
+    "city": {
+     "name": "Могилев",
+     "slug": "mogilev"
+    }
+   },
+   "shortFormParsedParams": {},
+   "currency": "BYN",
+   "city": {
+    "name": "Могилев",
+    "slug": "mogilev"
+   }
+  },
+  "__N_SSP": true
+ },
+ "page": "/[city]/[real_estate_type]/sale",
+ "query": {
+  "page": "2",
+  "city": "mogilev",
+  "real_estate_type": "houses"
+ },
+ "buildId": "kR1tcVa4w9q5iQUFMPCcC",
+ "isFallback": false,
+ "isExperimentalCompile": false,
+ "dynamicIds": [
+  25404,
+  87163,
+  80886,
+  32400,
+  96276,
+  31233,
+  50351,
+  2956
+ ],
+ "gssp": true,
+ "scriptLoader": []
+}

@@ -1,0 +1,24 @@
+{
+  "name": "kufar-house-tracker",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Локальные трекеры цен на дома и земельные участки с Kufar, Realt.by, IRR.BY и Domovita.by: дубли площадок, история цен, события, статистика рынка, уведомления в Telegram",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/cli.js serve",
+    "start:land": "set KUFAR_PROFILE=land&& node --disable-warning=ExperimentalWarning src/cli.js serve",
+    "scan": "node --disable-warning=ExperimentalWarning src/cli.js scan",
+    "scan:land": "set KUFAR_PROFILE=land&& node --disable-warning=ExperimentalWarning src/cli.js scan",
+    "help": "node src/cli.js help",
+    "smoke": "node --disable-warning=ExperimentalWarning scripts/smoke-test.js",
+    "smoke:land": "node --disable-warning=ExperimentalWarning scripts/smoke-land.js",
+    "test:offline": "node --disable-warning=ExperimentalWarning scripts/offline-parsers-test.js",
+    "build:desktop": "powershell -NoProfile -ExecutionPolicy Bypass -File desktop/build.ps1",
+    "build:desktop:land": "powershell -NoProfile -ExecutionPolicy Bypass -File desktop/build.ps1 -Profile land",
+    "build:desktop:house": "powershell -NoProfile -ExecutionPolicy Bypass -File desktop/build.ps1 -Profile house",
+    "build:installer": "powershell -NoProfile -ExecutionPolicy Bypass -File desktop/build-installer.ps1"
+  }
+}

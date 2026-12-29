@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kufar Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🏠</div>
+        <div>
+          <div class="brand-name">Kufar Tracker</div>
+          <div class="brand-sub">Мониторинг объявлений</div>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="Разделы">
+        <button class="tab active" data-tab="dashboard">Обзор</button>
+        <button class="tab" data-tab="listings">Объявления <span class="tab-badge" id="tab-badge-listings"></span></button>
+        <button class="tab" data-tab="events">События <span class="tab-badge" id="tab-badge-events"></span></button>
+        <button class="tab" data-tab="settings">Настройки</button>
+      </nav>
+      <div id="profile-switch" class="profile-switch" aria-label="Профиль">
+        <a href="#" data-switch-key="houses" class="profile-switch-item" data-profile-link="houses">🏠 Дома</a>
+        <a href="#" data-switch-key="land" class="profile-switch-item" data-profile-link="land">🌿 Участки</a>
+      </div>
+      <div class="scan-box">
+        <div class="scan-info"><span id="scan-dot" class="dot"></span><span id="scan-text">Загрузка…</span></div>
+        <button class="btn primary" id="btn-scan" data-action="scan">Сканировать</button>
+      </div>
+    </div>
+    <div class="progress" id="progress-bar" hidden><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="parse-alerts" class="parse-alerts" hidden></div>
+  </header>
+
+  <main id="app" class="app">
+    <div class="loading-block">Загрузка…</div>
+  </main>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

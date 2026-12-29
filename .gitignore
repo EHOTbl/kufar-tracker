@@ -1,0 +1,30 @@
+# local data (DBs contain settings/tokens and user data)
+data/
+data-land/
+backups/
+
+# runtime / binaries
+runtime/
+node_modules/
+*.exe
+*.db
+*.db-wal
+*.db-shm
+
+# unrelated/local folders
+boardgames/
+.cloud-attachments/
+.freebuff/
+
+# logs / temp
+*.log
+*.tmp
+tmp-*.cjs
+tmp-*.js
+tmp-*.mjs
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
