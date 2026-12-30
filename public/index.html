@@ -3,30 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kufar Tracker</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
+  <title>%PROFILE_TITLE%</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%PROFILE_LOGO_ENC%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="logo" aria-hidden="true">🏠</div>
+        <div class="logo" aria-hidden="true">%PROFILE_LOGO%</div>
         <div>
-          <div class="brand-name">Kufar Tracker</div>
-          <div class="brand-sub">Мониторинг объявлений</div>
+          <div class="brand-name">%PROFILE_BRAND%</div>
+          <div class="brand-sub">%PROFILE_SUB%</div>
         </div>
       </div>
       <nav class="tabs" id="tabs" aria-label="Разделы">
         <button class="tab active" data-tab="dashboard">Обзор</button>
         <button class="tab" data-tab="listings">Объявления <span class="tab-badge" id="tab-badge-listings"></span></button>
-        <button class="tab" data-tab="events">События <span class="tab-badge" id="tab-badge-events"></span></button>
+        <button class="tab" data-tab="events">Изменения <span class="tab-badge" id="tab-badge-events"></span></button>
         <button class="tab" data-tab="settings">Настройки</button>
       </nav>
-      <div id="profile-switch" class="profile-switch" aria-label="Профиль">
-        <a href="#" data-switch-key="houses" class="profile-switch-item" data-profile-link="houses">🏠 Дома</a>
-        <a href="#" data-switch-key="land" class="profile-switch-item" data-profile-link="land">🌿 Участки</a>
-      </div>
+      %PROFILE_SWITCH%
       <div class="scan-box">
         <div class="scan-info"><span id="scan-dot" class="dot"></span><span id="scan-text">Загрузка…</span></div>
         <button class="btn primary" id="btn-scan" data-action="scan">Сканировать</button>
@@ -43,6 +40,6 @@
   <div id="modal-root"></div>
   <div id="toast-root" class="toast-root" aria-live="polite"></div>
 
-  <script src="/app.js"></script>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>

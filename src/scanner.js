@@ -19,20 +19,16 @@ import {
   findExternalDuplicate,
   matchMeta,
 } from './realt.js';
-import { EXTERNAL_SOURCES, SOURCE_LABEL } from './sources.js';
-import {
-  LISTING_INSERT_COLS, LISTING_UPDATE_COLS, LINK_COLS, LINK_UPDATE_COLS,
-  sqlPlaceholders, listingInsertVals, listingUpdateVals, linkValsFromNorm, linkValsFromRow, linkUpdateVals,
-} from './row-maps.js';
 import { buildIrrTasks, normalizeIrr, irrKindAllowed } from './irr.js';
 import { buildDomovitaTasks, normalizeDomovitaHouse, normalizeDomovitaHtml } from './domovita.js';
 import { buildGohomeTasks, normalizeGohome } from './gohome.js';
 import { buildRealtyTasks, normalizeRealty } from './realty.js';
-import { planExternalConsolidation, pickCanonicalListing, edgeMatchFor } from './dedupe.js';
 import { geoInSettings } from './geo.js';
 import { getUsdRate } from './rates.js';
 
 // Подписи внешних площадок (для событий, уведомлений и прогресса)
+const SOURCE_LABEL = { realt: 'Realt.by', irr: 'IRR.BY', domovita: 'Domovita.by', gohome: 'GoHome.by', realty: 'Realty.by' };
+const EXTERNAL_SOURCES = ['realt', 'irr', 'domovita', 'gohome', 'realty'];
 
 const REGION_CONCURRENCY = 2;
 const LOCK_STALE_MS = 20 * 60 * 1000;
@@ -106,6 +102,7 @@ function isMeaningfulPriceChange(unit, oldV, newV) {
   if (u === 'USD') return delta >= 100;
   if (u === 'BYN' || u === 'BYR') return delta >= 300;
   if (u === 'EUR') return delta >= 100;
+  // unknown currency: require at least $100-equivalent-ish fallback
   return delta >= 100;
 }
 
@@ -133,14 +130,14 @@ export function detectPriceChange(ex, n) {
   const sameCurrency = String(ex.currency || '').toUpperCase() === String(n.currency || '').toUpperCase();
 
   if (sameCurrency && cur === 'usd') {
-    return usd ? { dir: usd, unit: 'usd', oldV: ex.price_usd, newV: n.price_usd } : null;
+    return (usd && isMeaningfulPriceChange('USD', ex.price_usd, n.price_usd)) ? { dir: usd, unit: 'usd', oldV: ex.price_usd, newV: n.price_usd } : null;
   }
   if (sameCurrency && cur === 'byn') {
-    return byn ? { dir: byn, unit: 'byn', oldV: ex.price_byn, newV: n.price_byn } : null;
+    return (byn && isMeaningfulPriceChange('BYN', ex.price_byn, n.price_byn)) ? { dir: byn, unit: 'byn', oldV: ex.price_byn, newV: n.price_byn } : null;
   }
   // EUR или смена валюты: родной цены в ответе Kufar нет — засчитываем изменение, только если
   // пересчёты в USD и BYN изменились в одну и ту же сторону (иначе это разница курсов).
-  if (usd && usd === byn) return { dir: usd, unit: 'usd', oldV: ex.price_usd, newV: n.price_usd };
+  if (usd && usd === byn && isMeaningfulPriceChange('USD', ex.price_usd, n.price_usd)) return { dir: usd, unit: 'usd', oldV: ex.price_usd, newV: n.price_usd };
   return null;
 }
 
@@ -225,6 +222,80 @@ function normKufarAd(ad, rgnCode) {
 // Списки колонок для вставки/обновления (единый порядок значений в массивах ниже)
 // ---------------------------------------------------------------------------
 
+const LISTING_INSERT_COLS = [
+  'ad_id', 'source', 'source_id', 'initial_price_native', 'initial_price_byn', 'initial_price_usd',
+  'first_seen', 'last_seen', 'status', 'last_change_at', 'changes_count',
+  'subject', 'url', 'category', 'house_type', 'house_type_code',
+  'price_native', 'price_byn', 'price_usd', 'currency', 'region', 'region_code', 'area_code',
+  'district', 'address', 'rooms', 'size_m2', 'plot_sotki', 'year_built', 'walls', 'lat', 'lon',
+  'image_url', 'body_short', 'seller', 'company_ad', 'list_time', 'params_json',
+];
+const listingInsertVals = (n, now) => [
+  n.ad_id, n.source || 'kufar', n.source_id ?? n.ad_id, n.price_native ?? null, n.price_byn ?? null, n.price_usd ?? null,
+  now, now, 'active', null, 0,
+  n.subject, n.url, n.category, n.house_type, n.house_type_code,
+  n.price_native ?? null, n.price_byn ?? null, n.price_usd ?? null, n.currency, n.region, n.region_code, n.area_code ?? null,
+  n.district, n.address, n.rooms, n.size_m2 ?? null, n.plot_sotki ?? null, n.year_built ?? null, n.walls || '', n.lat ?? null,
+  n.lon ?? null,
+  n.image_url ?? null, n.body_short || '', n.seller || '', n.company_ad ? 1 : 0, n.list_time ?? null, n.params_json || '[]',
+];
+
+const LISTING_UPDATE_COLS = [
+  'subject', 'url', 'category', 'house_type', 'house_type_code',
+  'price_native', 'price_byn', 'price_usd', 'currency', 'region', 'region_code', 'area_code',
+  'district', 'address', 'rooms', 'size_m2', 'plot_sotki', 'year_built', 'walls', 'lat', 'lon',
+  'image_url', 'body_short', 'seller', 'company_ad', 'list_time', 'params_json', 'last_seen',
+];
+const listingUpdateVals = (n, now) => [
+  n.subject, n.url, n.category, n.house_type, n.house_type_code,
+  n.price_native ?? null, n.price_byn ?? null, n.price_usd ?? null, n.currency, n.region, n.region_code, n.area_code ?? null,
+  n.district, n.address, n.rooms, n.size_m2 ?? null, n.plot_sotki ?? null, n.year_built ?? null, n.walls || '', n.lat ?? null,
+  n.lon ?? null,
+  n.image_url ?? null, n.body_short || '', n.seller || '', n.company_ad ? 1 : 0, n.list_time ?? null, n.params_json || '[]', now,
+];
+
+const LINK_COLS = [
+  'listing_id', 'source', 'source_id', 'url', 'subject', 'category', 'house_type', 'house_type_code',
+  'price_native', 'currency', 'initial_price_native', 'price_byn', 'price_usd', 'initial_price_byn', 'initial_price_usd',
+  'region', 'region_code', 'area_code', 'district', 'address', 'size_m2', 'plot_sotki', 'year_built', 'lat', 'lon',
+  'image_url', 'body_short', 'seller', 'company_ad', 'list_time', 'first_seen', 'last_seen', 'removed_at', 'status',
+  'last_change_at', 'changes_count', 'params_json', 'match_score', 'match_dist', 'match_meta',
+];
+const LINK_UPDATE_COLS = [
+  'url', 'subject', 'category', 'house_type', 'house_type_code',
+  'price_native', 'currency', 'price_byn', 'price_usd',
+  'region', 'region_code', 'area_code', 'district', 'address', 'size_m2', 'plot_sotki', 'year_built', 'lat', 'lon',
+  'image_url', 'body_short', 'seller', 'company_ad', 'list_time', 'params_json', 'last_seen',
+];
+const linkValsFromNorm = (n, listingId, match, now) => [
+  listingId, n.source || 'realt', n.source_id, n.url, n.subject, n.category, n.house_type, n.house_type_code,
+  n.price_native ?? null, n.currency, n.price_native ?? null, n.price_byn ?? null, n.price_usd ?? null,
+  n.price_byn ?? null, n.price_usd ?? null,
+  n.region, n.region_code, n.area_code ?? null, n.district, n.address, n.size_m2 ?? null, n.plot_sotki ?? null,
+  n.year_built ?? null, n.lat ?? null, n.lon ?? null,
+  n.image_url ?? null, n.body_short || '', n.seller || '', n.company_ad ? 1 : 0, n.list_time ?? null,
+  now, now, null, 'active', null, 0, n.params_json || '[]',
+  match?.score ?? null, match?.dist ?? null, matchMeta(match),
+];
+const linkValsFromRow = (row, listingId, match) => [
+  listingId, row.source || 'realt', row.source_id, row.url, row.subject, row.category, row.house_type, row.house_type_code,
+  row.price_native ?? null, row.currency, row.initial_price_native ?? null, row.price_byn ?? null, row.price_usd ?? null,
+  row.initial_price_byn ?? null, row.initial_price_usd ?? null,
+  row.region, row.region_code, row.area_code ?? null, row.district, row.address, row.size_m2 ?? null, row.plot_sotki ?? null,
+  row.year_built ?? null, row.lat ?? null, row.lon ?? null,
+  row.image_url ?? null, row.body_short || '', row.seller || '', row.company_ad ? 1 : 0, row.list_time ?? null,
+  row.first_seen, row.last_seen, row.removed_at ?? null, row.status, row.last_change_at ?? null, row.changes_count || 0,
+  row.params_json || '[]', match?.score ?? null, match?.dist ?? null, matchMeta(match),
+];
+const linkUpdateVals = (n, now) => [
+  n.url, n.subject, n.category, n.house_type, n.house_type_code,
+  n.price_native ?? null, n.currency, n.price_byn ?? null, n.price_usd ?? null,
+  n.region, n.region_code, n.area_code ?? null, n.district, n.address, n.size_m2 ?? null, n.plot_sotki ?? null,
+  n.year_built ?? null, n.lat ?? null, n.lon ?? null,
+  n.image_url ?? null, n.body_short || '', n.seller || '', n.company_ad ? 1 : 0, n.list_time ?? null, n.params_json || '[]', now,
+];
+
+const sqlPlaceholders = (arr) => arr.map(() => '?').join(', ');
 
 /** Запускает скан в фоне и сразу возвращает управление */
 export function startScan({ trigger = 'manual' } = {}) {
@@ -742,7 +813,7 @@ async function doScan(progress, trigger) {
         // уже привязанные к этой карточке дубли теперь относятся к новой основной карточке
         d.prepare('UPDATE listing_sources SET listing_id = ? WHERE listing_id = ?').run(targetListingId, extRow.ad_id);
         // сама карточка площадки становится привязанным дублем
-        insertLinkStmt.run(...linkValsFromRow(extRow, targetListingId, match, matchMeta(match)));
+        insertLinkStmt.run(...linkValsFromRow(extRow, targetListingId, match));
         d.prepare('DELETE FROM listings WHERE ad_id = ?').run(extRow.ad_id);
         // история изменений цены карточки площадки теперь принадлежит основной карточке
         if (extRow.changes_count > 0 || extRow.last_change_at) {
@@ -1074,7 +1145,7 @@ async function doScan(progress, trigger) {
           // 3) Новое для трекера объявление внешней площадки
           const dup = kufarIndex.length ? findKufarDuplicate(n, kufarIndex) : null;
           if (dup && !isDismissedPair(n.source, n.source_id, 'kufar', dup.k.source_id ?? dup.k.ad_id)) {
-            insertLinkStmt.run(...linkValsFromNorm(n, dup.k.ad_id, dup, now, matchMeta(dup)));
+            insertLinkStmt.run(...linkValsFromNorm(n, dup.k.ad_id, dup, now));
             historyStmt.run(dup.k.ad_id, now, n.price_byn, n.price_usd, source, n.source_id);
             stats[`${source}Linked`]++;
             upsertExternalItem(n, dup.k.ad_id);
@@ -1084,7 +1155,7 @@ async function doScan(progress, trigger) {
           //     привязываем к той же основной карточке, что и найденный дубль (обычно первичная внешняя).
           const extDup = externalIndex.length ? findExternalDuplicate(n, externalIndex) : null;
           if (extDup && extDup.listingId != null && !isDismissedPair(n.source, n.source_id, extDup.k?.source, extDup.k?.source_id) && d.prepare('SELECT 1 AS x FROM listings WHERE ad_id = ?').get(extDup.listingId)) {
-            insertLinkStmt.run(...linkValsFromNorm(n, extDup.listingId, extDup, now, matchMeta(extDup)));
+            insertLinkStmt.run(...linkValsFromNorm(n, extDup.listingId, extDup, now));
             historyStmt.run(extDup.listingId, now, n.price_byn, n.price_usd, source, n.source_id);
             stats.externalLinked++;
             stats[`${source}ExternalLinked`]++;
@@ -1207,27 +1278,98 @@ async function doScan(progress, trigger) {
         stats[`${source}UnlinkedRemoved`]++;
       }
 
-      // 3b. ???????????? ?????? ????? ???????? ?????????? (?????? ?????? ? ? src/dedupe.js)
+      // 3b. Консолидация дублей между внешними площадками: если один объект уже есть в базе
+      //     несколькими отдельными основными карточками (Realt.by / IRR.BY / Domovita.by),
+      //     объединяем их в одну группу. Проход идемпотентен: уже связанные карточки пропускаются,
+      //     дубли внутри одной площадки не объединяются.
       {
-        const primaryRows = d.prepare("SELECT * FROM listings WHERE source <> 'kufar' AND status = 'active'").all();
-        const linkRows = d
+        const clusterItems = [];
+        for (const r of d.prepare("SELECT * FROM listings WHERE source <> 'kufar' AND status = 'active'").all()) {
+          const item = makeExternalIndexItem(r, r.ad_id);
+          if (item) clusterItems.push(item);
+        }
+        for (const r of d
           .prepare(
             `SELECT ls.* FROM listing_sources ls JOIN listings l ON l.ad_id = ls.listing_id
              WHERE ls.status = 'active' AND l.status = 'active'`,
           )
-          .all();
-        const plans = planExternalConsolidation({ primaryRows, linkRows, isDismissedPair });
-        const getPrimaryRow = d.prepare('SELECT * FROM listings WHERE ad_id = ?');
-        for (const plan of plans) {
-          const candidates = plan.groupIds.map((id) => getPrimaryRow.get(id)).filter((r) => r && r.status === 'active');
-          const canonical = pickCanonicalListing(candidates);
-          if (!canonical) continue;
-          for (const other of candidates) {
-            if (Number(other.ad_id) === Number(canonical.ad_id)) continue;
-            if ((other.source || 'kufar') === 'kufar') continue;
-            const match = edgeMatchFor(plan.edges, Number(other.ad_id), plan.groupIds);
-            mergePrimary(other, canonical.ad_id, match);
-            stats.externalMerged++;
+          .all()) {
+          const item = makeExternalIndexItem(r, r.listing_id);
+          if (item) clusterItems.push(item);
+        }
+        if (clusterItems.length > 1) {
+          const parent = clusterItems.map((_, i) => i);
+          const findRoot = (i) => {
+            let x = i;
+            while (parent[x] !== x) {
+              parent[x] = parent[parent[x]];
+              x = parent[x];
+            }
+            return x;
+          };
+          const unionRoots = (a, b) => {
+            const ra = findRoot(a);
+            const rb = findRoot(b);
+            if (ra !== rb) parent[rb] = ra;
+          };
+          const edges = new Map(); // `idA|idB` → лучшее совпадение между группами
+          for (let i = 0; i < clusterItems.length; i++) {
+            for (let j = i + 1; j < clusterItems.length; j++) {
+              const a = clusterItems[i];
+              const b = clusterItems[j];
+              if (a.listingId == null || b.listingId == null) continue;
+              if (Number(a.listingId) === Number(b.listingId)) continue; // уже одна группа
+              const sa = a.k?.source || '';
+              const sb = b.k?.source || '';
+              if (!sa || !sb || sa === sb) continue;
+              if (isDismissedPair(sa, a.k?.source_id, sb, b.k?.source_id)) continue; // только между разными площадками
+              const m = matchExternalItems(a, b);
+              if (!m) continue;
+              unionRoots(i, j);
+              const key = [Number(a.listingId), Number(b.listingId)].sort((x, y) => x - y).join('|');
+              const prev = edges.get(key);
+              if (!prev || m.score > prev.score) edges.set(key, m);
+            }
+          }
+          const clusters = new Map();
+          for (let i = 0; i < clusterItems.length; i++) {
+            const root = findRoot(i);
+            if (!clusters.has(root)) clusters.set(root, []);
+            clusters.get(root).push(clusterItems[i]);
+          }
+          const getPrimaryRow = d.prepare('SELECT * FROM listings WHERE ad_id = ?');
+          for (const items of clusters.values()) {
+            const groupIds = [...new Set(items.map((it) => Number(it.listingId)).filter((x) => Number.isFinite(x) && x > 0))];
+            if (groupIds.length < 2) continue;
+            const candidates = groupIds
+              .map((id) => getPrimaryRow.get(id))
+              .filter((r) => r && r.status === 'active');
+            if (candidates.length < 2) continue;
+            // Основная карточка: Kufar важнее; среди внешних — раньше появившаяся в трекере.
+            candidates.sort((x, y) => {
+              const xk = (x.source || 'kufar') === 'kufar' ? 0 : 1;
+              const yk = (y.source || 'kufar') === 'kufar' ? 0 : 1;
+              if (xk !== yk) return xk - yk;
+              const fs = String(x.first_seen || '').localeCompare(String(y.first_seen || ''));
+              if (fs !== 0) return fs;
+              return Number(x.ad_id) - Number(y.ad_id);
+            });
+            const canonical = candidates[0];
+            for (const other of candidates.slice(1)) {
+              if ((other.source || 'kufar') === 'kufar') continue; // карточки Kufar между собой не сливаем
+              const otherId = Number(other.ad_id);
+              let match = null;
+              for (const [key, m] of edges) {
+                const [ga, gb] = key.split('|').map(Number);
+                const partner = ga === otherId ? gb : gb === otherId ? ga : null;
+                if (partner != null && groupIds.includes(partner)) {
+                  match = m;
+                  break;
+                }
+              }
+              mergePrimary(other, canonical.ad_id, match);
+              stats.externalMerged++;
+            }
           }
         }
       }
