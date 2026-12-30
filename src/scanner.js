@@ -94,16 +94,18 @@ const dirOf = (oldV, newV) => {
   return newV > oldV ? 'price_up' : 'price_down';
 };
 
-function isMeaningfulPriceChange(unit, oldV, newV) {
+function isMeaningfulPriceChange(unit, oldV, newV, minUsd = 100, minByn = 300) {
   if (oldV == null || newV == null) return false;
   const delta = Math.abs(Number(newV) - Number(oldV));
   if (!Number.isFinite(delta) || delta <= 0) return false;
   const u = String(unit || '').toUpperCase();
-  if (u === 'USD') return delta >= 100;
-  if (u === 'BYN' || u === 'BYR') return delta >= 300;
-  if (u === 'EUR') return delta >= 100;
+  const usdThr = Number.isFinite(Number(minUsd)) && Number(minUsd) >= 0 ? Number(minUsd) : 100;
+  const bynThr = Number.isFinite(Number(minByn)) && Number(minByn) >= 0 ? Number(minByn) : 300;
+  if (u === 'USD') return delta >= usdThr;
+  if (u === 'BYN' || u === 'BYR') return delta >= bynThr;
+  if (u === 'EUR') return delta >= usdThr;
   // unknown currency: require at least $100-equivalent-ish fallback
-  return delta >= 100;
+  return delta >= usdThr;
 }
 
 /**
@@ -123,21 +125,21 @@ function nativeCurrency(currency) {
  * Возвращает { dir: 'price_up'|'price_down', unit: 'usd'|'byn', oldV, newV } или null,
  * если цена в валюте продавца не менялась (например, изменился только курс пересчёта).
  */
-export function detectPriceChange(ex, n) {
+export function detectPriceChange(ex, n, minUsd = 100, minByn = 300) {
   const usd = dirOf(ex.price_usd, n.price_usd);
   const byn = dirOf(ex.price_byn, n.price_byn);
   const cur = nativeCurrency(n.currency);
   const sameCurrency = String(ex.currency || '').toUpperCase() === String(n.currency || '').toUpperCase();
 
   if (sameCurrency && cur === 'usd') {
-    return (usd && isMeaningfulPriceChange('USD', ex.price_usd, n.price_usd)) ? { dir: usd, unit: 'usd', oldV: ex.price_usd, newV: n.price_usd } : null;
+    return (usd && isMeaningfulPriceChange('USD', ex.price_usd, n.price_usd, minUsd, minByn)) ? { dir: usd, unit: 'usd', oldV: ex.price_usd, newV: n.price_usd } : null;
   }
   if (sameCurrency && cur === 'byn') {
-    return (byn && isMeaningfulPriceChange('BYN', ex.price_byn, n.price_byn)) ? { dir: byn, unit: 'byn', oldV: ex.price_byn, newV: n.price_byn } : null;
+    return (byn && isMeaningfulPriceChange('BYN', ex.price_byn, n.price_byn, minUsd, minByn)) ? { dir: byn, unit: 'byn', oldV: ex.price_byn, newV: n.price_byn } : null;
   }
   // EUR или смена валюты: родной цены в ответе Kufar нет — засчитываем изменение, только если
   // пересчёты в USD и BYN изменились в одну и ту же сторону (иначе это разница курсов).
-  if (usd && usd === byn && isMeaningfulPriceChange('USD', ex.price_usd, n.price_usd)) return { dir: usd, unit: 'usd', oldV: ex.price_usd, newV: n.price_usd };
+  if (usd && usd === byn && isMeaningfulPriceChange('USD', ex.price_usd, n.price_usd, minUsd, minByn)) return { dir: usd, unit: 'usd', oldV: ex.price_usd, newV: n.price_usd };
   return null;
 }
 
@@ -145,14 +147,14 @@ export function detectPriceChange(ex, n) {
  * Изменение цены объявления внешней площадки (Realt.by, irr.by, domovita.by) — в родной валюте
  * продавца (USD, BYN, EUR). Возвращает { dir, currency, oldNative, newNative, oldUsd, newUsd, oldByn, newByn } или null.
  */
-export function detectRealtPriceChange(ex, n) {
+export function detectRealtPriceChange(ex, n, minUsd = 100, minByn = 300) {
   const oldCur = String(ex.currency || '').toUpperCase();
   const newCur = String(n.currency || '').toUpperCase();
   const oldNative = ex.price_native != null ? Number(ex.price_native) : null;
   const newNative = n.price_native != null ? Number(n.price_native) : null;
   if (oldCur && oldCur === newCur && oldNative > 0 && newNative > 0) {
     if (oldNative === newNative) return null;
-    if (!isMeaningfulPriceChange(newCur, oldNative, newNative)) return null;
+    if (!isMeaningfulPriceChange(newCur, oldNative, newNative, minUsd, minByn)) return null;
     return {
       dir: newNative > oldNative ? 'price_up' : 'price_down',
       currency: newCur,
@@ -168,7 +170,7 @@ export function detectRealtPriceChange(ex, n) {
   // только если пересчёты в USD и BYN изменились в одну сторону. Показываем сумму в долларах.
   const usd = dirOf(ex.price_usd, n.price_usd);
   const byn = dirOf(ex.price_byn, n.price_byn);
-  if (usd && usd === byn && isMeaningfulPriceChange('USD', ex.price_usd, n.price_usd)) {
+  if (usd && usd === byn && isMeaningfulPriceChange('USD', ex.price_usd, n.price_usd, minUsd, minByn)) {
     return {
       dir: usd,
       currency: 'USD',
@@ -932,7 +934,7 @@ async function doScan(progress, trigger) {
           let changeAt = null;
           let changesAdd = 0;
           const priceChanged = ex.price_usd !== n.price_usd || ex.price_byn !== n.price_byn;
-          const change = priceChanged ? detectPriceChange(ex, n) : null;
+          const change = priceChanged ? detectPriceChange(ex, n, settings?.priceChangeMinUsd ?? 100, settings?.priceChangeMinByn ?? 300) : null;
           if (change) {
             changeAt = now;
             changesAdd = 1;
@@ -1034,7 +1036,7 @@ async function doScan(progress, trigger) {
             let changeAt = null;
             let changesAdd = 0;
             const priceChanged = link.price_native !== n.price_native || String(link.currency || '').toUpperCase() !== String(n.currency || '').toUpperCase();
-            const change = priceChanged ? detectRealtPriceChange(link, n) : null;
+            const change = priceChanged ? detectRealtPriceChange(link, n, settings?.priceChangeMinUsd ?? 100, settings?.priceChangeMinByn ?? 300) : null;
             if (change) {
               changeAt = now;
               changesAdd = 1;
@@ -1094,7 +1096,7 @@ async function doScan(progress, trigger) {
             let changeAt = null;
             let changesAdd = 0;
             const priceChanged = ex.price_native !== n.price_native || String(ex.currency || '').toUpperCase() !== String(n.currency || '').toUpperCase();
-            const change = priceChanged ? detectRealtPriceChange(ex, n) : null;
+            const change = priceChanged ? detectRealtPriceChange(ex, n, settings?.priceChangeMinUsd ?? 100, settings?.priceChangeMinByn ?? 300) : null;
             if (change) {
               changeAt = now;
               changesAdd = 1;

@@ -1614,6 +1614,12 @@ function renderSettings() {
             минут
           </label>
         </div>
+        <div class="field-row" style="margin-top:10px">
+          <label class="inline-field">Минимальное изменение цены, чтобы считать его изменением:
+            <input class="input narrow" type="number" name="priceChangeMinUsd" min="0" step="1" value="${s.priceChangeMinUsd ?? 100}"> $ /
+            <input class="input narrow" type="number" name="priceChangeMinByn" min="0" step="1" value="${s.priceChangeMinByn ?? 300}"> BYN
+          </label>
+        </div>
         <p class="muted">Пока трекер запущен, он сам сканирует Kufar, Realt.by, irr.by, domovita.by, gohome.by и realty.by по расписанию. Минимум — ${info.minIntervalMin} минут, чтобы не создавать лишнюю нагрузку на площадки. Сейчас: ${last ? `последний скан ${esc(fmtDateTime(last.started_at))} (${last.ok ? 'успешно' : 'ошибка'}), страниц: ${last.pages}, объявлений: ${fmtInt(last.fetched)}` : 'сканирований ещё не было'}.</p>
         <p class="muted">Разово просканировать можно в любой момент кнопкой «Сканировать» вверху. Если трекер не запущен, а скан нужен по расписанию Windows — подойдёт команда <code>npm run scan</code>.</p>
       </section>
@@ -1694,6 +1700,8 @@ function collectSettingsForm() {
     onlyPriceDown: fd.get('onlyPriceDown') === 'on',
     onlyOwner: fd.get('onlyOwner') === 'on',
     scanIntervalMin: Number(fd.get('scanIntervalMin')),
+    priceChangeMinUsd: numOrNull('priceChangeMinUsd'),
+    priceChangeMinByn: numOrNull('priceChangeMinByn'),
     scanRealt: fd.get('scanRealt') === 'on',
     scanIrr: fd.get('scanIrr') === 'on',
     scanDomovita: fd.get('scanDomovita') === 'on',

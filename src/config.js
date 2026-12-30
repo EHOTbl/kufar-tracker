@@ -57,6 +57,8 @@ export const DEFAULT_SETTINGS = {
   plotMax: null,
   onlyPriceDown: false, // показывать только объявления, цена которых ниже начальной
   onlyOwner: false, // показывать только объявления от собственника (без агентств и компаний)
+  priceChangeMinUsd: 100, // минимальное изменение цены (USD), чтобы считать его изменением
+  priceChangeMinByn: 300, // минимальное изменение цены (BYN)
   scanIntervalMin: 60,
   scanRealt: true, // сканировать также Realt.by и привязывать дубли к Kufar
   scanIrr: true, // сканировать также irr.by
@@ -116,6 +118,9 @@ export function normalizeSettings(input) {
     MAX_INTERVAL_MIN,
     Math.max(MIN_INTERVAL_MIN, Math.round(toNumOrNull(s.scanIntervalMin) ?? DEFAULT_SETTINGS.scanIntervalMin)),
   );
+
+  s.priceChangeMinUsd = Math.max(0, Math.round(toNumOrNull(s.priceChangeMinUsd) ?? DEFAULT_SETTINGS.priceChangeMinUsd));
+  s.priceChangeMinByn = Math.max(0, Math.round(toNumOrNull(s.priceChangeMinByn) ?? DEFAULT_SETTINGS.priceChangeMinByn));
 
   // По умолчанию сканирование дополнительных площадок включено; выключается только явным false
   s.scanRealt = s.scanRealt !== false;
