@@ -204,7 +204,7 @@ function sortListings(items, sort) {
 }
 
 function applyListFilters(all, opts) {
-  const { settings, status='active', favoritesOnly=false, changed=false, newDays=0, type='', text='', source='', respectFilters=true, respectGeography=true } = opts;
+  const { settings, status='active', favoritesOnly=false, changed=false, newDays=0, type='', text='', source='', priceMin=null, priceMax=null, respectFilters=true, respectGeography=true } = opts;
   const q = String(text || '').trim().toLowerCase();
   const now = Date.now();
   let items = all;
@@ -214,6 +214,10 @@ function applyListFilters(all, opts) {
   if (respectFilters) items = items.filter((l)=>matchesLocalFilters(l, settings));
   if (changed) items = items.filter((l)=> (l.changes_count || 0) > 0 || !!l.last_change_at);
   if (newDays > 0) items = items.filter((l)=> now - Date.parse(l.first_seen) < newDays * DAY_MS);
+  const minUsd = priceMin !== '' && priceMin != null && Number.isFinite(Number(priceMin)) ? Number(priceMin) : null;
+  const maxUsd = priceMax !== '' && priceMax != null && Number.isFinite(Number(priceMax)) ? Number(priceMax) : null;
+  if (minUsd != null) items = items.filter((l)=> l.price_usd != null && Number(l.price_usd) >= minUsd);
+  if (maxUsd != null) items = items.filter((l)=> l.price_usd != null && Number(l.price_usd) <= maxUsd);
   if (type) {
     if (PROFILE.breakdown === 'plotRanges') items = items.filter((l)=> plotRangeOf(l.plot_sotki, PROFILE)?.code === type);
     else items = items.filter((l)=> String(l.house_type_code || '') === String(type));
@@ -258,6 +262,8 @@ function filterListingsForQuery(q) {
     type: q.get('type') || '',
     text: q.get('q') || '',
     source: q.get('source') || '',
+    priceMin: q.get('priceMin'),
+    priceMax: q.get('priceMax'),
     respectFilters,
     respectGeography: !favoritesOnly,
   });

@@ -172,6 +172,8 @@ const state = {
     source: 'all', // all | kufar | realt | irr | domovita
     q: '',
     sort: 'newest',
+    priceMin: '',
+    priceMax: '',
     respectFilters: true,
     items: [],
     total: 0,
@@ -494,6 +496,8 @@ function buildListParams(offset) {
   }
   if (L.q.trim()) p.set('q', L.q.trim());
   if (L.source && L.source !== 'all') p.set('source', L.source);
+  if (L.priceMin !== '' && L.priceMin != null && Number(L.priceMin) >= 0) p.set('priceMin', String(L.priceMin));
+  if (L.priceMax !== '' && L.priceMax != null && Number(L.priceMax) >= 0) p.set('priceMax', String(L.priceMax));
   return p;
 }
 
@@ -1145,10 +1149,16 @@ document.addEventListener('change', (e) => {
 let searchTimer = null;
 document.addEventListener('input', (e) => {
   const t = e.target;
-  if (t instanceof HTMLElement && t.id === 'l-q') {
+  if (!(t instanceof HTMLElement)) return;
+  if (t.id === 'l-q') {
     state.listings.q = t.value;
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => loadListings(), 350);
+  } else if (t.id === 'l-price-min' || t.id === 'l-price-max') {
+    if (t.id === 'l-price-min') state.listings.priceMin = t.value;
+    else state.listings.priceMax = t.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => loadListings(), 450);
   }
 });
 
