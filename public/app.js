@@ -2167,6 +2167,7 @@ document.addEventListener('click', (e) => {
       L.priceMin = '';
       L.priceMax = '';
       L.respectFilters = true;
+      saveListingsPrefs();
       return void renderListings();
     }
     if (action === 'save-user-note') return void saveUserNote(actionEl);
@@ -2234,6 +2235,7 @@ document.addEventListener('click', (e) => {
       respect.disabled = state.listings.view === 'fav';
       respect.closest('.check')?.classList.toggle('disabled', state.listings.view === 'fav');
     }
+    saveListingsPrefs();
     loadListings();
     return;
   }
@@ -2242,6 +2244,7 @@ document.addEventListener('click', (e) => {
   if (lsrcEl) {
     state.listings.source = lsrcEl.dataset.lsource;
     $$('#l-source [data-lsource]').forEach((b) => b.classList.toggle('active', b === lsrcEl));
+    saveListingsPrefs();
     loadListings();
     return;
   }
@@ -2278,9 +2281,11 @@ document.addEventListener('change', (e) => {
     renderDashboard();
   } else if (t.id === 'l-sort') {
     state.listings.sort = t.value;
+    saveListingsPrefs();
     loadListings();
   } else if (t.id === 'l-respect') {
     state.listings.respectFilters = t.checked;
+    saveListingsPrefs();
     loadListings();
   } else if (t.id === 'l-highlight') {
     state.ui.highlightSources = t.checked;
@@ -2329,12 +2334,12 @@ document.addEventListener('input', (e) => {
   if (t.id === 'l-q') {
     state.listings.q = t.value;
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => loadListings(), 350);
+    searchTimer = setTimeout(() => { saveListingsPrefs(); loadListings(); }, 350);
   } else if (t.id === 'l-price-min' || t.id === 'l-price-max') {
     if (t.id === 'l-price-min') state.listings.priceMin = t.value;
     else state.listings.priceMax = t.value;
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => loadListings(), 450);
+    searchTimer = setTimeout(() => { saveListingsPrefs(); loadListings(); }, 450);
   }
 });
 
@@ -2356,8 +2361,35 @@ function renderTab() {
   else renderSettings();
 }
 
+const LISTINGS_PREFS_KEY = 'kt_listings_prefs_v1';
+function loadListingsPrefs() {
+  try {
+    const raw = localStorage.getItem(LISTINGS_PREFS_KEY);
+    if (!raw) return;
+    const p = JSON.parse(raw);
+    const L = state.listings;
+    if (typeof p.view === 'string') L.view = p.view;
+    if (typeof p.source === 'string') L.source = p.source;
+    if (typeof p.q === 'string') L.q = p.q;
+    if (typeof p.sort === 'string') L.sort = p.sort;
+    if (typeof p.priceMin === 'string') L.priceMin = p.priceMin;
+    if (typeof p.priceMax === 'string') L.priceMax = p.priceMax;
+    if (typeof p.respectFilters === 'boolean') L.respectFilters = p.respectFilters;
+  } catch {}
+}
+function saveListingsPrefs() {
+  try {
+    const L = state.listings;
+    localStorage.setItem(LISTINGS_PREFS_KEY, JSON.stringify({
+      view: L.view, source: L.source, q: L.q, sort: L.sort,
+      priceMin: L.priceMin, priceMax: L.priceMax, respectFilters: L.respectFilters,
+    }));
+  } catch {}
+}
+
 async function init() {
   initProfileSwitch();
+  loadListingsPrefs();
   try {
     await refreshState();
   } catch (err) {
