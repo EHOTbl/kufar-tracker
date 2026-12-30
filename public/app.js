@@ -908,6 +908,7 @@ function renderListings() {
           <input type="checkbox" id="l-highlight" ${state.ui.highlightSources ? 'checked' : ''}>
           <span>Выделять источники</span>
         </label>
+        <button type="button" class="btn ghost small" id="l-reset" data-action="reset-listings" title="Сбросить поиск и фильтры списка">Сбросить</button>
         <button type="button" class="btn ghost small" id="l-export" data-action="export-csv" title="Скачать текущий список (CSV для Excel)">Экспорт CSV</button>
       </div>
       <div class="chips" id="l-chips">
@@ -2157,6 +2158,17 @@ document.addEventListener('click', (e) => {
     }
     if (action === 'load-more') return void loadListings(true);
     if (action === 'export-csv') return void exportListingsCsv();
+    if (action === 'reset-listings') {
+      const L = state.listings;
+      L.view = 'all';
+      L.source = 'all';
+      L.q = '';
+      L.sort = 'newest';
+      L.priceMin = '';
+      L.priceMax = '';
+      L.respectFilters = true;
+      return void renderListings();
+    }
     if (action === 'save-user-note') return void saveUserNote(actionEl);
     if (action === 'unlink-duplicate') return void unlinkDuplicate(actionEl);
     if (action === 'test-telegram') return void testTelegramFromForm();
